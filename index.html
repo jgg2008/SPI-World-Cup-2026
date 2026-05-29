@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D1VPY54FYF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-D1VPY54FYF');
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>World Cup 2026 · SPI Tournament</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --grass-light: #4ea84a;
+    --grass-mid:   #3e9239;
+    --grass-dark:  #2f7a2b;
+    --line:        #ffffff;
+    --ink:         #0d2218;
+    --gold:        #ffd14a;
+    --gold-deep:   #e9a900;
+    --red:         #d94545;
+    --blue:        #2d6cdf;
+    --paper:       #f7f4ea;
+    --paper-shade: #ece5d0;
+  }
+  html, body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: #1a3a18;
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ============ HEADER ESTILO ESTADIO ============ */
+  .header {
+    background: linear-gradient(180deg, #0d2218 0%, #1a3a18 100%);
+    color: #fff;
+    padding: 24px 20px 32px;
+    text-align: center;
+    border-bottom: 4px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before, .header::after {
+    content: ""; position: absolute; top: 50%; width: 60px; height: 60px;
+    background: var(--gold); border-radius: 50%; opacity: 0.08;
+    transform: translateY(-50%);
+  }
+  .header::before { left: 10%; }
+  .header::after  { right: 10%; }
+  .header h1 {
+    font-size: clamp(22px, 4vw, 38px);
+    font-weight: 900; letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 6px;
+    text-shadow: 2px 2px 0 var(--gold-deep);
+  }
+  .header h1 .ball { display: inline-block; transform: translateY(2px); margin: 0 6px; }
+  .header .sub { font-size: 14px; opacity: 0.85; letter-spacing: 2px; text-transform: uppercase; }
+  .header .powered {
+    margin-top: 10px; font-size: 11px; opacity: 0.55;
+    border-top: 1px dashed rgba(255,255,255,0.2); padding-top: 8px;
+    display: inline-block; padding-left: 12px; padding-right: 12px;
+  }
+
+  /* ============ SELECTOR DE PARTIDO ============ */
+  .selector-wrap {
+    background: #1a3a18;
+    padding: 18px 16px 22px;
+    border-bottom: 2px solid var(--gold-deep);
+  }
+  .selector-inner { max-width: 1100px; margin: 0 auto; }
+  .selector-label {
+    color: var(--gold); font-size: 12px; letter-spacing: 2px;
+    text-transform: uppercase; font-weight: 700; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .selector-label::before {
+    content: "▶"; color: var(--gold); font-size: 10px;
+  }
+  .selectors {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+  @media (max-width: 600px) { .selectors { grid-template-columns: 1fr; } }
+  select {
+    width: 100%; padding: 12px 14px; font-size: 14px;
+    border: 2px solid var(--gold-deep);
+    background: #0d2218; color: #fff;
+    border-radius: 6px; font-weight: 600;
+    cursor: pointer; appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%23ffd14a' stroke-width='2' fill='none' stroke-linecap='round'/></svg>");
+    background-repeat: no-repeat; background-position: right 14px center;
+    padding-right: 36px;
+  }
+  select:focus { outline: 2px solid var(--gold); }
+  select option { background: #0d2218; color: #fff; }
+
+  /* ============ CANCHA DE FÚTBOL ============ */
+  .pitch-wrap {
+    max-width: 1200px; margin: 0 auto; padding: 24px 16px;
+  }
+  .pitch {
+    position: relative;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        var(--grass-light) 0 60px,
+        var(--grass-mid)   60px 120px
+      );
+    border: 4px solid var(--line);
+    border-radius: 8px;
+    padding: 32px 18px;
+    box-shadow:
+      inset 0 0 60px rgba(0,0,0,0.25),
+      0 12px 30px rgba(0,0,0,0.35);
+    overflow: hidden;
+  }
+  /* Líneas decorativas de la cancha */
+  .pitch::before {
+    content: ""; position: absolute; left: 50%; top: 0; bottom: 0;
+    width: 3px; background: var(--line); transform: translateX(-50%);
+    z-index: 0;
+  }
+  .center-circle {
+    position: absolute; left: 50%; top: 50%;
+    width: 120px; height: 120px; border: 3px solid var(--line);
+    border-radius: 50%; transform: translate(-50%, -50%);
+    z-index: 0;
+  }
+  .center-spot {
+    position: absolute; left: 50%; top: 50%;
+    width: 10px; height: 10px; background: var(--line);
+    border-radius: 50%; transform: translate(-50%, -50%);
+    z-index: 0;
+  }
+  /* Áreas */
+  .penalty-box {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 70px; height: 200px; border: 3px solid var(--line);
+    z-index: 0;
+  }
+  .penalty-box.left  { left: -3px; border-left: none; }
+  .penalty-box.right { right: -3px; border-right: none; }
+
+  @media (max-width: 700px) {
+    .center-circle { width: 80px; height: 80px; }
+    .penalty-box { width: 40px; height: 140px; }
+  }
+
+  /* ============ MARCADOR / VS ============ */
+  .scoreboard {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px; align-items: center;
+    margin-bottom: 28px;
+  }
+  .team-badge {
+    background: rgba(13, 34, 24, 0.85);
+    color: #fff; padding: 14px 16px; border-radius: 10px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+    text-align: center;
+  }
+  .team-badge.left  { text-align: right; }
+  .team-badge.right { text-align: left;  }
+  .team-flag { font-size: clamp(36px, 7vw, 56px); line-height: 1; }
+  .team-name {
+    font-size: clamp(14px, 2.5vw, 20px);
+    font-weight: 900; text-transform: uppercase;
+    letter-spacing: 1px; margin-top: 4px;
+    color: #fff;
+  }
+  .team-ips-mini {
+    margin-top: 6px; font-size: 12px;
+    color: var(--gold); font-weight: 700;
+  }
+  .vs-pill {
+    background: var(--gold);
+    color: var(--ink);
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 20px; letter-spacing: 1px;
+    box-shadow: 0 0 0 6px rgba(255,209,74,0.25), 0 8px 18px rgba(0,0,0,0.4);
+    border: 3px solid #fff;
+  }
+  .match-meta {
+    grid-column: 1 / -1;
+    text-align: center; color: #fff;
+    font-size: 12px; letter-spacing: 1.5px;
+    text-transform: uppercase; opacity: 0.9;
+    margin-top: -10px;
+  }
+  .match-meta .group {
+    background: var(--gold); color: var(--ink);
+    padding: 2px 10px; border-radius: 4px;
+    font-weight: 800; margin-right: 8px;
+  }
+
+  /* ============ MARCADOR FINAL DEL PARTIDO ============ */
+  .final-scoreboard {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 12px;
+    align-items: center;
+    background: linear-gradient(135deg, #0d2218 0%, #1a3a18 100%);
+    border-radius: 12px;
+    padding: 18px 14px;
+    border: 3px solid var(--gold);
+    box-shadow:
+      inset 0 0 20px rgba(0,0,0,0.4),
+      0 4px 14px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .final-scoreboard::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 28px,
+        rgba(255,255,255,0.02) 28px 30px
+      );
+    pointer-events: none;
+  }
+  .final-side {
+    position: relative; z-index: 1;
+    text-align: center; color: #fff;
+    padding: 6px 4px;
+  }
+  .final-flag {
+    font-size: clamp(28px, 5vw, 38px); line-height: 1;
+  }
+  .final-team {
+    font-size: 11px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-top: 4px; opacity: 0.9;
+  }
+  .final-score {
+    font-family: "Courier New", monospace;
+    font-size: clamp(42px, 9vw, 64px);
+    font-weight: 900; line-height: 1;
+    color: var(--gold);
+    margin-top: 6px;
+    text-shadow:
+      0 0 8px rgba(255,209,74,0.4),
+      2px 2px 0 rgba(0,0,0,0.5);
+  }
+  .final-label {
+    font-size: 9px; letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.6; margin-top: 2px;
+  }
+  .final-side.winner .final-score {
+    color: #fff;
+    text-shadow:
+      0 0 12px var(--gold),
+      0 0 4px var(--gold);
+    animation: score-pulse 1.6s ease-in-out infinite;
+  }
+  .final-side.winner .final-team::after {
+    content: " 🏆"; font-size: 0.9em;
+  }
+  @keyframes score-pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.05); }
+  }
+  .final-divider {
+    position: relative; z-index: 1;
+    color: var(--gold);
+    font-size: 14px; font-weight: 900;
+    text-align: center;
+    padding: 0 6px;
+  }
+  .final-result {
+    background: var(--gold); color: var(--ink);
+    padding: 6px 10px; border-radius: 6px;
+    font-size: 11px; letter-spacing: 1px;
+    text-transform: uppercase; font-weight: 800;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+  .final-ties {
+    grid-column: 1 / -1;
+    position: relative; z-index: 1;
+    text-align: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-top: 1px dashed rgba(255,255,255,0.2);
+    padding-top: 8px;
+    margin-top: 4px;
+  }
+  .final-ties:empty { display: none; }
+  .compare-card {
+    position: relative; z-index: 2;
+    background: var(--paper);
+    border-radius: 12px;
+    padding: 18px 16px 22px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    border: 2px solid var(--paper-shade);
+  }
+  .compare-title {
+    text-align: center; font-size: 13px;
+    text-transform: uppercase; letter-spacing: 2px;
+    color: var(--ink); font-weight: 800; margin-bottom: 14px;
+    padding-bottom: 10px; border-bottom: 2px dashed var(--paper-shade);
+  }
+
+  /* IPS hero row */
+  .ips-hero {
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    gap: 12px; align-items: center;
+    background: linear-gradient(135deg, #fff 0%, var(--paper-shade) 100%);
+    border-radius: 10px; padding: 14px 12px;
+    margin-bottom: 16px; border-left: 6px solid var(--grass-dark);
+    border-right: 6px solid var(--grass-dark);
+  }
+  .ips-hero-side {
+    text-align: center;
+  }
+  .ips-hero-side .label-tiny {
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: #555; font-weight: 700;
+  }
+  .ips-hero-side .score-big {
+    font-size: clamp(28px, 6vw, 42px); font-weight: 900;
+    color: var(--ink); line-height: 1;
+  }
+  .ips-hero-side .rank-pill {
+    display: inline-block; background: var(--gold);
+    color: var(--ink); font-size: 11px; font-weight: 800;
+    padding: 3px 9px; border-radius: 12px; margin-top: 6px;
+    letter-spacing: 0.5px;
+  }
+  .ips-hero-side.winner .score-big { color: var(--grass-dark); }
+  .ips-hero-side.winner .rank-pill {
+    background: var(--grass-dark); color: #fff;
+  }
+  .ips-hero-side.tied .score-big { color: var(--blue); }
+  .ips-hero-side.no-data .score-big {
+    font-size: 24px; color: #999; font-style: italic;
+  }
+  .ips-hero-vs {
+    font-size: 14px; font-weight: 900; letter-spacing: 1px;
+    color: var(--ink); opacity: 0.7;
+  }
+
+  /* Componentes detallados */
+  .components-section {
+    margin-top: 8px;
+  }
+  .section-heading {
+    font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+    font-weight: 800; color: var(--ink); opacity: 0.7;
+    margin: 18px 0 8px; padding-left: 4px;
+    border-left: 3px solid var(--gold);
+  }
+  .component-row {
+    display: grid;
+    grid-template-columns: 1fr 130px 1fr;
+    align-items: center;
+    padding: 8px 4px; gap: 8px;
+    border-bottom: 1px dotted var(--paper-shade);
+  }
+  .component-row:last-child { border-bottom: none; }
+  .component-row .comp-name {
+    text-align: center; font-size: 12px;
+    font-weight: 700; color: var(--ink);
+    padding: 4px 6px;
+  }
+  .comp-side {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px;
+  }
+  .comp-side.left  { justify-content: flex-end; }
+  .comp-side.right { justify-content: flex-start; }
+  .comp-val {
+    font-weight: 800; font-size: 15px; color: var(--ink);
+    min-width: 50px;
+  }
+  .comp-side.left  .comp-val { text-align: right; }
+  .comp-side.right .comp-val { text-align: left;  }
+  .comp-side.winner .comp-val { color: var(--grass-dark); }
+  .comp-side.winner-rank .comp-rank {
+    background: var(--grass-dark); color: #fff;
+  }
+  .comp-ball {
+    font-size: 16px; line-height: 1;
+    display: inline-block;
+    animation: ball-bounce 1.4s ease-in-out infinite;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25));
+  }
+  @keyframes ball-bounce {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-3px) rotate(15deg); }
+  }
+  .comp-rank {
+    background: var(--paper-shade); color: var(--ink);
+    font-size: 10px; font-weight: 800;
+    padding: 2px 7px; border-radius: 10px;
+    white-space: nowrap;
+  }
+  .comp-na {
+    color: #999; font-style: italic; font-size: 12px;
+  }
+  /* Barra visual de comparación */
+  .comp-bar-wrap {
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4px; margin-top: 2px; height: 4px;
+    border-radius: 2px; overflow: hidden;
+  }
+  .comp-bar {
+    background: var(--paper-shade); position: relative;
+    border-radius: 2px;
+  }
+  .comp-bar.left  { display: flex; justify-content: flex-end; }
+  .comp-bar.right { display: flex; justify-content: flex-start; }
+  .comp-bar-fill {
+    height: 100%; background: var(--grass-mid);
+    border-radius: 2px;
+  }
+  .comp-bar.left .comp-bar-fill { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+  .comp-bar.right .comp-bar-fill { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .comp-bar.winner .comp-bar-fill { background: var(--grass-dark); }
+
+  /* Pie / leyenda */
+  .legend {
+    margin-top: 16px; padding-top: 12px;
+    border-top: 2px dashed var(--paper-shade);
+    font-size: 11px; color: #666; text-align: center;
+    line-height: 1.5;
+  }
+  .legend .chip {
+    display: inline-block; width: 10px; height: 10px;
+    background: var(--grass-dark); border-radius: 50%;
+    vertical-align: middle; margin: 0 4px;
+  }
+  .footer-note {
+    text-align: center; color: rgba(255,255,255,0.55);
+    font-size: 11px; padding: 18px 16px 28px;
+    line-height: 1.6;
+  }
+  /* ============ BARRA DE LOGOS ============ */
+  .logo-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 28px 32px;
+    max-width: 1200px; margin: 0 auto;
+    gap: 16px;
+  }
+  .logo-bar img {
+    height: 38px; width: auto;
+    opacity: 0.9;
+  }
+  .logo-bar .logo-incae { height: 36px; }
+  .logo-bar .logo-spi   { height: 46px; }
+  @media (max-width: 600px) {
+    .logo-bar { padding: 14px 18px 28px; }
+    .logo-bar .logo-incae { height: 26px; }
+    .logo-bar .logo-spi   { height: 34px; }
+  }
+
+  /* Responsivo: componentes en móvil */
+  @media (max-width: 600px) {
+    .component-row {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .component-row .comp-name {
+      order: -1;
+      background: var(--paper-shade);
+      border-radius: 4px;
+      padding: 4px 8px;
+      margin-bottom: 4px;
+    }
+    .comp-side.left, .comp-side.right { justify-content: center; }
+    .comp-bar-wrap { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <h1>World Cup<span class="ball">⚽</span>2026 · SPI Tournament</h1>
+  <div class="sub">Social Progress on the Field of Play</div>
+  <div class="powered">Data: Social Progress Index 2026, Social Progress Imperative, INCAE Business School</div>
+</header>
+
+<section class="selector-wrap">
+  <div class="selector-inner">
+    <div class="selector-label">Choose the match</div>
+    <div class="selectors">
+      <select id="sel-grupo">
+        <option value="todos">All groups</option>
+      </select>
+      <select id="sel-partido"></select>
+    </div>
+  </div>
+</section>
+
+<main class="pitch-wrap">
+  <div class="pitch">
+    <span class="penalty-box left"></span>
+    <span class="penalty-box right"></span>
+    <span class="center-circle"></span>
+    <span class="center-spot"></span>
+
+    <div class="scoreboard">
+      <div class="team-badge left">
+        <div class="team-flag" id="flag-1">🏳️</div>
+        <div class="team-name" id="name-1">—</div>
+        <div class="team-ips-mini" id="mini-1">SPI —</div>
+      </div>
+      <div class="vs-pill">VS</div>
+      <div class="team-badge right">
+        <div class="team-flag" id="flag-2">🏳️</div>
+        <div class="team-name" id="name-2">—</div>
+        <div class="team-ips-mini" id="mini-2">SPI —</div>
+      </div>
+      <div class="match-meta">
+        <span class="group" id="meta-grupo">Group —</span>
+        <span id="meta-fecha-hora">—</span>
+        <span id="meta-estadio" style="display:block; margin-top:4px; font-weight:600;">—</span>
+      </div>
+    </div>
+
+    <div class="compare-card">
+      <div class="compare-title">⚽ Standings · Social Progress ⚽</div>
+
+      <!-- IPS Hero -->
+      <div class="ips-hero">
+        <div class="ips-hero-side" id="hero-left">
+          <div class="label-tiny">Social Progress Index</div>
+          <div class="score-big" id="ips-1">—</div>
+          <div class="rank-pill" id="ips-rank-1">Rank —</div>
+        </div>
+        <div class="ips-hero-vs">VS</div>
+        <div class="ips-hero-side" id="hero-right">
+          <div class="label-tiny">Social Progress Index</div>
+          <div class="score-big" id="ips-2">—</div>
+          <div class="rank-pill" id="ips-rank-2">Rank —</div>
+        </div>
+      </div>
+
+      <!-- Componentes -->
+      <div class="section-heading">12 Components</div>
+      <div id="componentes"></div>
+
+      <!-- Marcador final del partido IPS -->
+      <div class="section-heading">⚽ Final SPI Match Score ⚽</div>
+      <div class="final-scoreboard" id="final-scoreboard">
+        <div class="final-side" id="final-left">
+          <div class="final-flag" id="final-flag-1">🏳️</div>
+          <div class="final-team" id="final-name-1">—</div>
+          <div class="final-score" id="final-score-1">0</div>
+          <div class="final-label">components won</div>
+        </div>
+        <div class="final-divider">
+          <div class="final-result" id="final-result">—</div>
+        </div>
+        <div class="final-side" id="final-right">
+          <div class="final-flag" id="final-flag-2">🏳️</div>
+          <div class="final-team" id="final-name-2">—</div>
+          <div class="final-score" id="final-score-2">0</div>
+          <div class="final-label">components won</div>
+        </div>
+        <div class="final-ties" id="final-ties"></div>
+      </div>
+
+      <!-- Contexto socioeconómico -->
+      <div class="section-heading">Socioeconomic Context</div>
+      <div id="contexto"></div>
+
+      <div class="legend">
+        <span class="chip"></span> Best performance / best rank in each row.
+        Global rank out of 170 countries (Social Progress Imperative).
+        Winning components is a playful comparison, not a sports prediction.
+        For all SPI results and indicators visit <a href="https://www.socialprogress.org" target="_blank" rel="noopener" style="color: var(--grass-dark); font-weight: 700; text-decoration: none;">www.socialprogress.org</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="footer-note">
+  *All match times are in Eastern Time (ET).<br>
+  For England and Scotland, United Kingdom data is used (there is no independent index for constituent nations).<br>
+  Curaçao has no official SPI 2026 data.
+</div>
+
+<div class="logo-bar">
+  <img class="logo-incae" src="data:image/png;base64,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" alt="INCAE Business School" />
+  <img class="logo-spi" src="data:image/png;base64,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t27dS12XmgdStIkFgVKAkydPely/fj0/eXD79u3rLl68+Enz5s2JEAKKCDJSN48zSZJk0ahRo/FeXl4/REdHp5SRJEy0uaNelywmJkYODg6+J1npZrMZAIA0atToo4oVK7oJwbmjIAMhBFAqU8bscPr06S5z50ZaZFmWoIh8GU2j4CdOHGvftWsX8PT0oDc138IZKyKCLLthhQqVrADwV3BwcG65FlIO5eDahZYKkcBJVFSUFBcXZyqk9acbAHh36tQp8I033nhj4cKFv23bto1pfhJkTC+b7bRsuf3cuTM4ZMigV/UHz50buUKtxssdVuPVpH7GOcPvv/92DgDIZVC51qh9wIwZM+K1uTDnPVRU7WHmzC+jQMtn0GqA1Y2JiTmjtmdVuOPncERElp2djZMmTfoEoPTl6Y3n+913362bP3/+p5UrV85PTomJiZEdlPC4ExoI0UyEFfbv339D1Tadd5zUNQVXmnEhsgJzcv5sbe54+vRpfP7551sUdi/Ky7mXQ7nmoTrPoXfv3u2WLVs2u3///i01oumo5DrRy7RHRESYKKW3SXMVK1bsMnXq1N+vXr16XWuchC4QXfulSxfwmWeeekV/z0svvTA+Pf26034gOkFBRHb06BHs0yf4kbIguPrfP/bYY2MuXrzolEgY+oHYr1xJwrCwMU8BAISFhZkMjOg3tZw7c9oPhDEmEJHFxcVd6969e2tKKRSnr0pB0An466+//mJWVhYKITA+Pv7Kn3/+aRk4cKCvUWAohLiVOQPR66FZrZa37XY7U8v2c6e4YmgzwFWzqSuDM2fPvtW0hQoi8u+///7HgICA29oDlDOQcihnIGq3PjJ79uy/ERF37dp1+eWXJwTpqryLxMrYcU829hafOHHi9xkZmehaPw+0X758EZ999plXdCJWqVKlJjExm24gIi+KWBkJlt69b/nyZVc8PeVAQgi40oLXEfNo2rSp76ZNm+xayzvhnOirrVW3b99yHAA89Y6EepOtwYMHDzh//rxTpqiuS+hMBH/++edkAGhT0jVNmDDBnRACzZo1G7xt2zZERBtjLL8j4YkTJ66sXLnS2rt3b38DgacGIlfmDETHk19//fWs2qydcVcYiKEDpSt96g09bVxnIHpr5JUrV+YBQGVt7aScgZRDOdy07cMrr7xiTUu7joiYq7Y2PYnTpn08AwBq6lJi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" alt="Social Progress Imperative" />
+</div>
+
+<script>
+const PAISES_DATA = {"Mexico": {"bandera": "🇲🇽", "valores": {"Social Progress Index": 68.73, "Basic Human Needs": 79.3, "Foundations of Wellbeing": 67.34, "Opportunity": 59.54, "Nutrition and Medical Care": 86.38, "Water and Sanitation": 83.33, "Housing": 82.7, "Safety": 64.78, "Basic Education": 73.7, "Information and Communications": 72.42, "Health": 56.64, "Environmental Quality": 66.61, "Rights and Voice": 50.28, "Freedom and Choice": 77.81, "Inclusive Society": 67.07000000000001, "Advanced Education": 43.0, "Population": 130861007.0, "GDP per capita (US $ ppp constant 2021)": 22033.274400000002}, "rankings": {"Social Progress Index": 75, "Basic Human Needs": 91, "Foundations of Wellbeing": 82, "Opportunity": 64, "Nutrition and Medical Care": 76, "Water and Sanitation": 56, "Housing": 92, "Safety": 129, "Basic Education": 88, "Information and Communications": 86, "Health": 78, "Environmental Quality": 76, "Rights and Voice": 104, "Freedom and Choice": 52, "Inclusive Society": 45, "Advanced Education": 90, "Population": 12, "GDP per capita (US $ ppp constant 2021)": 67}}, "South Africa": {"bandera": "🇿🇦", "valores": {"Social Progress Index": 66.25, "Basic Human Needs": 64.1, "Foundations of Wellbeing": 68.77, "Opportunity": 65.87, "Nutrition and Medical Care": 66.54, "Water and Sanitation": 63.190000000000005, "Housing": 79.2, "Safety": 47.49, "Basic Education": 76.22, "Information and Communications": 81.17, "Health": 53.58, "Environmental Quality": 64.08, "Rights and Voice": 75.33, "Freedom and Choice": 83.64, "Inclusive Society": 56.95, "Advanced Education": 47.56, "Population": 64007187.0, "GDP per capita (US $ ppp constant 2021)": 13598.788900000001}, "rankings": {"Social Progress Index": 91, "Basic Human Needs": 121, "Foundations of Wellbeing": 74, "Opportunity": 46, "Nutrition and Medical Care": 124, "Water and Sanitation": 117, "Housing": 101, "Safety": 161, "Basic Education": 81, "Information and Communications": 53, "Health": 92, "Environmental Quality": 90, "Rights and Voice": 41, "Freedom and Choice": 31, "Inclusive Society": 70, "Advanced Education": 70, "Population": 25, "GDP per capita (US $ ppp constant 2021)": 95}}, "Korea Republic": {"bandera": "🇰🇷", "valores": {"Social Progress Index": 85.14, "Basic Human Needs": 91.16, "Foundations of Wellbeing": 87.25, "Opportunity": 77.01, "Nutrition and Medical Care": 94.10000000000001, "Water and Sanitation": 93.05, "Housing": 92.71000000000001, "Safety": 84.79, "Basic Education": 89.56, "Information and Communications": 91.62, "Health": 83.83, "Environmental Quality": 84.0, "Rights and Voice": 78.03, "Freedom and Choice": 80.65, "Inclusive Society": 71.28, "Advanced Education": 78.08, "Population": 51751065.0, "GDP per capita (US $ ppp constant 2021)": 50414.207}, "rankings": {"Social Progress Index": 21, "Basic Human Needs": 11, "Foundations of Wellbeing": 17, "Opportunity": 31, "Nutrition and Medical Care": 5, "Water and Sanitation": 21, "Housing": 13, "Safety": 19, "Basic Education": 31, "Information and Communications": 9, "Health": 5, "Environmental Quality": 24, "Rights and Voice": 38, "Freedom and Choice": 39, "Inclusive Society": 36, "Advanced Education": 13, "Population": 30, "GDP per capita (US $ ppp constant 2021)": 27}}, "Czechia": {"bandera": "🇨🇿", "valores": {"Social Progress Index": 85.05, "Basic Human Needs": 89.16, "Foundations of Wellbeing": 83.68, "Opportunity": 82.32000000000001, "Nutrition and Medical Care": 90.60000000000001, "Water and Sanitation": 93.14, "Housing": 89.85000000000001, "Safety": 83.04, "Basic Education": 94.76, "Information and Communications": 86.04, "Health": 72.84, "Environmental Quality": 81.06, "Rights and Voice": 86.2, "Freedom and Choice": 89.78, "Inclusive Society": 81.32000000000001, "Advanced Education": 71.98, "Population": 10882164.0, "GDP per capita (US $ ppp constant 2021)": 47961.8095}, "rankings": {"Social Progress Index": 24, "Basic Human Needs": 23, "Foundations of Wellbeing": 26, "Opportunity": 17, "Nutrition and Medical Care": 47, "Water and Sanitation": 20, "Housing": 38, "Safety": 38, "Basic Education": 6, "Information and Communications": 31, "Health": 34, "Environmental Quality": 27, "Rights and Voice": 17, "Freedom and Choice": 11, "Inclusive Society": 19, "Advanced Education": 25, "Population": 87, "GDP per capita (US $ ppp constant 2021)": 31}}, "Canada": {"bandera": "🇨🇦", "valores": {"Social Progress Index": 85.11, "Basic Human Needs": 88.18, "Foundations of Wellbeing": 84.39, "Opportunity": 82.74, "Nutrition and Medical Care": 93.03, "Water and Sanitation": 94.9, "Housing": 84.91, "Safety": 79.89, "Basic Education": 91.5, "Information and Communications": 85.94, "Health": 76.5, "Environmental Quality": 83.63, "Rights and Voice": 79.45, "Freedom and Choice": 89.22, "Inclusive Society": 84.31, "Advanced Education": 77.99, "Population": 41288599.0, "GDP per capita (US $ ppp constant 2021)": 56691.907}, "rankings": {"Social Progress Index": 22, "Basic Human Needs": 35, "Foundations of Wellbeing": 24, "Opportunity": 16, "Nutrition and Medical Care": 13, "Water and Sanitation": 11, "Housing": 85, "Safety": 62, "Basic Education": 21, "Information and Communications": 33, "Health": 23, "Environmental Quality": 25, "Rights and Voice": 35, "Freedom and Choice": 13, "Inclusive Society": 13, "Advanced Education": 14, "Population": 38, "GDP per capita (US $ ppp constant 2021)": 21}}, "Bosnia and Herzegovina": {"bandera": "🇧🇦", "valores": {"Social Progress Index": 69.56, "Basic Human Needs": 83.38, "Foundations of Wellbeing": 68.46000000000001, "Opportunity": 56.83, "Nutrition and Medical Care": 91.36, "Water and Sanitation": 86.06, "Housing": 71.8, "Safety": 84.32000000000001, "Basic Education": 82.45, "Information and Communications": 72.67, "Health": 60.01, "Environmental Quality": 58.71, "Rights and Voice": 58.46, "Freedom and Choice": 69.64, "Inclusive Society": 54.47, "Advanced Education": 44.730000000000004, "Population": 3164253.0, "GDP per capita (US $ ppp constant 2021)": 20429.7007}, "rankings": {"Social Progress Index": 69, "Basic Human Needs": 66, "Foundations of Wellbeing": 78, "Opportunity": 74, "Nutrition and Medical Care": 38, "Water and Sanitation": 49, "Housing": 113, "Safety": 24, "Basic Education": 60, "Information and Communications": 84, "Health": 64, "Environmental Quality": 120, "Rights and Voice": 86, "Freedom and Choice": 96, "Inclusive Society": 84, "Advanced Education": 86, "Population": 134, "GDP per capita (US $ ppp constant 2021)": 70}}, "Qatar": {"bandera": "🇶🇦", "valores": {"Social Progress Index": 74.12, "Basic Human Needs": 90.92, "Foundations of Wellbeing": 76.14, "Opportunity": 55.300000000000004, "Nutrition and Medical Care": 93.39, "Water and Sanitation": 92.02, "Housing": 89.66, "Safety": 88.61, "Basic Education": 83.69, "Information and Communications": 85.43, "Health": 82.78, "Environmental Quality": 52.67, "Rights and Voice": 35.0, "Freedom and Choice": 82.48, "Inclusive Society": 55.980000000000004, "Advanced Education": 47.730000000000004, "Population": 2857822.0, "GDP per capita (US $ ppp constant 2021)": 110945.8805}, "rankings": {"Social Progress Index": 48, "Basic Human Needs": 14, "Foundations of Wellbeing": 42, "Opportunity": 80, "Nutrition and Medical Care": 10, "Water and Sanitation": 30, "Housing": 41, "Safety": 2, "Basic Education": 52, "Information and Communications": 35, "Health": 9, "Environmental Quality": 148, "Rights and Voice": 129, "Freedom and Choice": 35, "Inclusive Society": 73, "Advanced Education": 69, "Population": 138, "GDP per capita (US $ ppp constant 2021)": 4}}, "Switzerland": {"bandera": "🇨🇭", "valores": {"Social Progress Index": 90.41, "Basic Human Needs": 92.14, "Foundations of Wellbeing": 91.45, "Opportunity": 87.65, "Nutrition and Medical Care": 92.72, "Water and Sanitation": 96.29, "Housing": 91.98, "Safety": 87.57000000000001, "Basic Education": 97.64, "Information and Communications": 89.4, "Health": 84.94, "Environmental Quality": 93.81, "Rights and Voice": 89.97, "Freedom and Choice": 90.8, "Inclusive Society": 85.68, "Advanced Education": 84.16, "Population": 9034102.0, "GDP per capita (US $ ppp constant 2021)": 82026.4087}, "rankings": {"Social Progress Index": 5, "Basic Human Needs": 2, "Foundations of Wellbeing": 2, "Opportunity": 8, "Nutrition and Medical Care": 19, "Water and Sanitation": 6, "Housing": 16, "Safety": 5, "Basic Education": 1, "Information and Communications": 17, "Health": 3, "Environmental Quality": 6, "Rights and Voice": 11, "Freedom and Choice": 6, "Inclusive Society": 10, "Advanced Education": 7, "Population": 101, "GDP per capita (US $ ppp constant 2021)": 6}}, "Brazil": {"bandera": "🇧🇷", "valores": {"Social Progress Index": 72.74, "Basic Human Needs": 80.41, "Foundations of Wellbeing": 72.36, "Opportunity": 65.45, "Nutrition and Medical Care": 86.64, "Water and Sanitation": 81.44, "Housing": 87.18, "Safety": 66.4, "Basic Education": 70.49, "Information and Communications": 83.19, "Health": 62.32, "Environmental Quality": 73.45, "Rights and Voice": 68.11, "Freedom and Choice": 79.92, "Inclusive Society": 63.35, "Advanced Education": 50.42, "Population": 211998573.0, "GDP per capita (US $ ppp constant 2021)": 19647.909600000003}, "rankings": {"Social Progress Index": 51, "Basic Human Needs": 84, "Foundations of Wellbeing": 55, "Opportunity": 47, "Nutrition and Medical Care": 73, "Water and Sanitation": 65, "Housing": 68, "Safety": 121, "Basic Education": 97, "Information and Communications": 45, "Health": 60, "Environmental Quality": 41, "Rights and Voice": 60, "Freedom and Choice": 44, "Inclusive Society": 54, "Advanced Education": 57, "Population": 8, "GDP per capita (US $ ppp constant 2021)": 73}}, "Morocco": {"bandera": "🇲🇦", "valores": {"Social Progress Index": 63.190000000000005, "Basic Human Needs": 81.3, "Foundations of Wellbeing": 58.46, "Opportunity": 49.800000000000004, "Nutrition and Medical Care": 86.52, "Water and Sanitation": 74.79, "Housing": 87.67, "Safety": 76.23, "Basic Education": 64.07000000000001, "Information and Communications": 71.85000000000001, "Health": 48.94, "Environmental Quality": 48.97, "Rights and Voice": 54.5, "Freedom and Choice": 70.42, "Inclusive Society": 28.490000000000002, "Advanced Education": 45.77, "Population": 38081173.0, "GDP per capita (US $ ppp constant 2021)": 9065.9141}, "rankings": {"Social Progress Index": 100, "Basic Human Needs": 80, "Foundations of Wellbeing": 114, "Opportunity": 109, "Nutrition and Medical Care": 75, "Water and Sanitation": 96, "Housing": 62, "Safety": 79, "Basic Education": 115, "Information and Communications": 89, "Health": 111, "Environmental Quality": 152, "Rights and Voice": 94, "Freedom and Choice": 92, "Inclusive Society": 163, "Advanced Education": 79, "Population": 40, "GDP per capita (US $ ppp constant 2021)": 111}}, "Haiti": {"bandera": "🇭🇹", "valores": {"Social Progress Index": 38.4, "Basic Human Needs": 38.86, "Foundations of Wellbeing": 42.19, "Opportunity": 34.15, "Nutrition and Medical Care": 45.410000000000004, "Water and Sanitation": 37.230000000000004, "Housing": 29.87, "Safety": 42.92, "Basic Education": 43.33, "Information and Communications": 45.39, "Health": 22.68, "Environmental Quality": 57.370000000000005, "Rights and Voice": 26.54, "Freedom and Choice": 51.67, "Inclusive Society": 38.38, "Advanced Education": 20.01, "Population": 11772557.0, "GDP per capita (US $ ppp constant 2021)": 2800.6611000000003}, "rankings": {"Social Progress Index": 168, "Basic Human Needs": 168, "Foundations of Wellbeing": 165, "Opportunity": 153, "Nutrition and Medical Care": 166, "Water and Sanitation": 167, "Housing": 163, "Safety": 165, "Basic Education": 159, "Information and Communications": 151, "Health": 172, "Environmental Quality": 126, "Rights and Voice": 148, "Freedom and Choice": 146, "Inclusive Society": 146, "Advanced Education": 138, "Population": 83, "GDP per capita (US $ ppp constant 2021)": 150}}, "Scotland": {"bandera": "🏴󠁧󠁢󠁳󠁣󠁴󠁿", "valores": {"Social Progress Index": 85.54, "Basic Human Needs": 89.04, "Foundations of Wellbeing": 87.11, "Opportunity": 80.48, "Nutrition and Medical Care": 91.28, "Water and Sanitation": 94.4, "Housing": 88.7, "Safety": 81.79, "Basic Education": 91.77, "Information and Communications": 91.13, "Health": 74.56, "Environmental Quality": 90.98, "Rights and Voice": 82.54, "Freedom and Choice": 87.74, "Inclusive Society": 73.88, "Advanced Education": 77.78, "Population": 69226000.0, "GDP per capita (US $ ppp constant 2021)": 52517.9849}, "rankings": {"Social Progress Index": 18, "Basic Human Needs": 28, "Foundations of Wellbeing": 18, "Opportunity": 20, "Nutrition and Medical Care": 39, "Water and Sanitation": 13, "Housing": 55, "Safety": 47, "Basic Education": 20, "Information and Communications": 14, "Health": 32, "Environmental Quality": 13, "Rights and Voice": 29, "Freedom and Choice": 16, "Inclusive Society": 31, "Advanced Education": 15, "Population": 22, "GDP per capita (US $ ppp constant 2021)": 26}}, "USA": {"bandera": "🇺🇸", "valores": {"Social Progress Index": 81.76, "Basic Human Needs": 85.95, "Foundations of Wellbeing": 81.59, "Opportunity": 77.75, "Nutrition and Medical Care": 91.59, "Water and Sanitation": 93.53, "Housing": 87.23, "Safety": 71.46000000000001, "Basic Education": 85.33, "Information and Communications": 88.71000000000001, "Health": 66.95, "Environmental Quality": 85.37, "Rights and Voice": 78.3, "Freedom and Choice": 84.28, "Inclusive Society": 74.12, "Advanced Education": 74.32000000000001, "Population": 340110988.0, "GDP per capita (US $ ppp constant 2021)": 75491.6084}, "rankings": {"Social Progress Index": 32, "Basic Human Needs": 51, "Foundations of Wellbeing": 31, "Opportunity": 25, "Nutrition and Medical Care": 35, "Water and Sanitation": 18, "Housing": 66, "Safety": 100, "Basic Education": 47, "Information and Communications": 19, "Health": 45, "Environmental Quality": 22, "Rights and Voice": 37, "Freedom and Choice": 26, "Inclusive Society": 29, "Advanced Education": 23, "Population": 4, "GDP per capita (US $ ppp constant 2021)": 7}}, "Paraguay": {"bandera": "🇵🇾", "valores": {"Social Progress Index": 67.42, "Basic Human Needs": 77.32000000000001, "Foundations of Wellbeing": 64.32000000000001, "Opportunity": 60.61, "Nutrition and Medical Care": 82.31, "Water and Sanitation": 82.75, "Housing": 77.85000000000001, "Safety": 66.38, "Basic Education": 62.33, "Information and Communications": 76.10000000000001, "Health": 49.99, "Environmental Quality": 68.86, "Rights and Voice": 52.96, "Freedom and Choice": 77.62, "Inclusive Society": 61.96, "Advanced Education": 49.910000000000004, "Population": 6929153.0, "GDP per capita (US $ ppp constant 2021)": 16296.2836}, "rankings": {"Social Progress Index": 80, "Basic Human Needs": 98, "Foundations of Wellbeing": 94, "Opportunity": 60, "Nutrition and Medical Care": 93, "Water and Sanitation": 61, "Housing": 104, "Safety": 122, "Basic Education": 122, "Information and Communications": 74, "Health": 104, "Environmental Quality": 62, "Rights and Voice": 97, "Freedom and Choice": 54, "Inclusive Society": 56, "Advanced Education": 59, "Population": 107, "GDP per capita (US $ ppp constant 2021)": 84}}, "Australia": {"bandera": "🇦🇺", "valores": {"Social Progress Index": 87.52, "Basic Human Needs": 87.18, "Foundations of Wellbeing": 87.38, "Opportunity": 88.0, "Nutrition and Medical Care": 92.22, "Water and Sanitation": 94.18, "Housing": 84.9, "Safety": 77.41, "Basic Education": 92.13, "Information and Communications": 91.26, "Health": 79.68, "Environmental Quality": 86.44, "Rights and Voice": 89.91, "Freedom and Choice": 87.59, "Inclusive Society": 83.95, "Advanced Education": 90.53, "Population": 27204809.0, "GDP per capita (US $ ppp constant 2021)": 60082.005800000006}, "rankings": {"Social Progress Index": 13, "Basic Human Needs": 40, "Foundations of Wellbeing": 16, "Opportunity": 7, "Nutrition and Medical Care": 26, "Water and Sanitation": 15, "Housing": 86, "Safety": 74, "Basic Education": 15, "Information and Communications": 13, "Health": 15, "Environmental Quality": 17, "Rights and Voice": 13, "Freedom and Choice": 17, "Inclusive Society": 14, "Advanced Education": 1, "Population": 55, "GDP per capita (US $ ppp constant 2021)": 19}}, "Türkiye": {"bandera": "🇹🇷", "valores": {"Social Progress Index": 67.27, "Basic Human Needs": 81.9, "Foundations of Wellbeing": 68.46000000000001, "Opportunity": 51.46, "Nutrition and Medical Care": 94.05, "Water and Sanitation": 75.65, "Housing": 80.34, "Safety": 77.57000000000001, "Basic Education": 65.23, "Information and Communications": 80.09, "Health": 65.94, "Environmental Quality": 62.57, "Rights and Voice": 39.83, "Freedom and Choice": 59.83, "Inclusive Society": 44.93, "Advanced Education": 61.230000000000004, "Population": 85518661.0, "GDP per capita (US $ ppp constant 2021)": 35294.3937}, "rankings": {"Social Progress Index": 85, "Basic Human Needs": 76, "Foundations of Wellbeing": 78, "Opportunity": 102, "Nutrition and Medical Care": 6, "Water and Sanitation": 91, "Housing": 98, "Safety": 73, "Basic Education": 113, "Information and Communications": 59, "Health": 49, "Environmental Quality": 97, "Rights and Voice": 119, "Freedom and Choice": 128, "Inclusive Society": 129, "Advanced Education": 39, "Population": 19, "GDP per capita (US $ ppp constant 2021)": 49}}, "Germany": {"bandera": "🇩🇪", "valores": {"Social Progress Index": 87.79, "Basic Human Needs": 91.04, "Foundations of Wellbeing": 87.91, "Opportunity": 84.41, "Nutrition and Medical Care": 93.0, "Water and Sanitation": 96.26, "Housing": 90.7, "Safety": 84.23, "Basic Education": 92.12, "Information and Communications": 91.54, "Health": 75.66, "Environmental Quality": 92.31, "Rights and Voice": 89.76, "Freedom and Choice": 89.8, "Inclusive Society": 82.9, "Advanced Education": 75.19, "Population": 83510950.0, "GDP per capita (US $ ppp constant 2021)": 62829.796}, "rankings": {"Social Progress Index": 11, "Basic Human Needs": 12, "Foundations of Wellbeing": 12, "Opportunity": 12, "Nutrition and Medical Care": 15, "Water and Sanitation": 7, "Housing": 28, "Safety": 25, "Basic Education": 16, "Information and Communications": 10, "Health": 27, "Environmental Quality": 9, "Rights and Voice": 14, "Freedom and Choice": 10, "Inclusive Society": 16, "Advanced Education": 20, "Population": 20, "GDP per capita (US $ ppp constant 2021)": 16}}, "Côte d'Ivoire": {"bandera": "🇨🇮", "valores": {"Social Progress Index": 51.44, "Basic Human Needs": 56.11, "Foundations of Wellbeing": 53.5, "Opportunity": 44.730000000000004, "Nutrition and Medical Care": 60.75, "Water and Sanitation": 46.730000000000004, "Housing": 52.09, "Safety": 64.86, "Basic Education": 55.74, "Information and Communications": 62.660000000000004, "Health": 40.1, "Environmental Quality": 55.5, "Rights and Voice": 59.92, "Freedom and Choice": 56.71, "Inclusive Society": 44.63, "Advanced Education": 17.650000000000002, "Population": 31934230.0, "GDP per capita (US $ ppp constant 2021)": 6733.154}, "rankings": {"Social Progress Index": 128, "Basic Human Needs": 136, "Foundations of Wellbeing": 131, "Opportunity": 126, "Nutrition and Medical Care": 141, "Water and Sanitation": 141, "Housing": 135, "Safety": 128, "Basic Education": 137, "Information and Communications": 110, "Health": 151, "Environmental Quality": 138, "Rights and Voice": 80, "Freedom and Choice": 135, "Inclusive Society": 130, "Advanced Education": 150, "Population": 51, "GDP per capita (US $ ppp constant 2021)": 120}}, "Ecuador": {"bandera": "🇪🇨", "valores": {"Social Progress Index": 67.3, "Basic Human Needs": 75.42, "Foundations of Wellbeing": 68.69, "Opportunity": 57.78, "Nutrition and Medical Care": 80.09, "Water and Sanitation": 81.63, "Housing": 86.62, "Safety": 53.36, "Basic Education": 67.56, "Information and Communications": 77.87, "Health": 61.71, "Environmental Quality": 67.64, "Rights and Voice": 51.27, "Freedom and Choice": 70.79, "Inclusive Society": 56.79, "Advanced Education": 52.27, "Population": 18135478.0, "GDP per capita (US $ ppp constant 2021)": 13935.5391}, "rankings": {"Social Progress Index": 84, "Basic Human Needs": 102, "Foundations of Wellbeing": 76, "Opportunity": 70, "Nutrition and Medical Care": 99, "Water and Sanitation": 64, "Housing": 71, "Safety": 150, "Basic Education": 107, "Information and Communications": 69, "Health": 61, "Environmental Quality": 67, "Rights and Voice": 102, "Freedom and Choice": 88, "Inclusive Society": 71, "Advanced Education": 53, "Population": 71, "GDP per capita (US $ ppp constant 2021)": 93}}, "Netherlands": {"bandera": "🇳🇱", "valores": {"Social Progress Index": 88.24, "Basic Human Needs": 89.03, "Foundations of Wellbeing": 88.09, "Opportunity": 87.61, "Nutrition and Medical Care": 92.9, "Water and Sanitation": 94.67, "Housing": 86.06, "Safety": 82.47, "Basic Education": 88.7, "Information and Communications": 93.8, "Health": 76.49, "Environmental Quality": 93.37, "Rights and Voice": 89.75, "Freedom and Choice": 87.49, "Inclusive Society": 88.56, "Advanced Education": 84.66, "Population": 17994237.0, "GDP per capita (US $ ppp constant 2021)": 70901.83840000001}, "rankings": {"Social Progress Index": 9, "Basic Human Needs": 29, "Foundations of Wellbeing": 11, "Opportunity": 9, "Nutrition and Medical Care": 18, "Water and Sanitation": 12, "Housing": 76, "Safety": 40, "Basic Education": 36, "Information and Communications": 7, "Health": 24, "Environmental Quality": 7, "Rights and Voice": 15, "Freedom and Choice": 19, "Inclusive Society": 5, "Advanced Education": 6, "Population": 72, "GDP per capita (US $ ppp constant 2021)": 9}}, "Japan": {"bandera": "🇯🇵", "valores": {"Social Progress Index": 87.23, "Basic Human Needs": 91.63, "Foundations of Wellbeing": 90.13, "Opportunity": 79.94, "Nutrition and Medical Care": 91.76, "Water and Sanitation": 92.81, "Housing": 95.98, "Safety": 85.97, "Basic Education": 95.67, "Information and Communications": 86.35000000000001, "Health": 86.36, "Environmental Quality": 92.14, "Rights and Voice": 90.54, "Freedom and Choice": 84.37, "Inclusive Society": 80.39, "Advanced Education": 64.47, "Population": 123975371.0, "GDP per capita (US $ ppp constant 2021)": 46097.43}, "rankings": {"Social Progress Index": 14, "Basic Human Needs": 6, "Foundations of Wellbeing": 6, "Opportunity": 21, "Nutrition and Medical Care": 33, "Water and Sanitation": 25, "Housing": 3, "Safety": 13, "Basic Education": 4, "Information and Communications": 28, "Health": 2, "Environmental Quality": 10, "Rights and Voice": 9, "Freedom and Choice": 25, "Inclusive Society": 20, "Advanced Education": 35, "Population": 13, "GDP per capita (US $ ppp constant 2021)": 34}}, "Sweden": {"bandera": "🇸🇪", "valores": {"Social Progress Index": 90.47, "Basic Human Needs": 91.04, "Foundations of Wellbeing": 90.61, "Opportunity": 89.75, "Nutrition and Medical Care": 92.57000000000001, "Water and Sanitation": 97.49000000000001, "Housing": 90.82000000000001, "Safety": 83.3, "Basic Education": 92.11, "Information and Communications": 93.88, "Health": 80.33, "Environmental Quality": 96.11, "Rights and Voice": 92.14, "Freedom and Choice": 91.94, "Inclusive Society": 88.43, "Advanced Education": 86.5, "Population": 10569709.0, "GDP per capita (US $ ppp constant 2021)": 63258.908}, "rankings": {"Social Progress Index": 4, "Basic Human Needs": 12, "Foundations of Wellbeing": 5, "Opportunity": 4, "Nutrition and Medical Care": 23, "Water and Sanitation": 4, "Housing": 25, "Safety": 35, "Basic Education": 17, "Information and Communications": 5, "Health": 14, "Environmental Quality": 2, "Rights and Voice": 5, "Freedom and Choice": 2, "Inclusive Society": 6, "Advanced Education": 5, "Population": 93, "GDP per capita (US $ ppp constant 2021)": 14}}, "Tunisia": {"bandera": "🇹🇳", "valores": {"Social Progress Index": 66.53, "Basic Human Needs": 79.64, "Foundations of Wellbeing": 63.51, "Opportunity": 56.44, "Nutrition and Medical Care": 90.57000000000001, "Water and Sanitation": 65.93, "Housing": 85.7, "Safety": 76.38, "Basic Education": 66.08, "Information and Communications": 68.17, "Health": 57.0, "Environmental Quality": 62.800000000000004, "Rights and Voice": 59.26, "Freedom and Choice": 69.16, "Inclusive Society": 51.38, "Advanced Education": 45.97, "Population": 12277109.0, "GDP per capita (US $ ppp constant 2021)": 12713.5498}, "rankings": {"Social Progress Index": 89, "Basic Human Needs": 90, "Foundations of Wellbeing": 98, "Opportunity": 76, "Nutrition and Medical Care": 48, "Water and Sanitation": 113, "Housing": 80, "Safety": 77, "Basic Education": 110, "Information and Communications": 100, "Health": 77, "Environmental Quality": 95, "Rights and Voice": 83, "Freedom and Choice": 97, "Inclusive Society": 103, "Advanced Education": 77, "Population": 80, "GDP per capita (US $ ppp constant 2021)": 97}}, "Belgium": {"bandera": "🇧🇪", "valores": {"Social Progress Index": 87.97, "Basic Human Needs": 89.59, "Foundations of Wellbeing": 87.63, "Opportunity": 86.7, "Nutrition and Medical Care": 92.97, "Water and Sanitation": 93.35000000000001, "Housing": 90.81, "Safety": 81.24, "Basic Education": 91.86, "Information and Communications": 86.86, "Health": 79.14, "Environmental Quality": 92.65, "Rights and Voice": 89.94, "Freedom and Choice": 90.33, "Inclusive Society": 85.47, "Advanced Education": 81.08, "Population": 11876844.0, "GDP per capita (US $ ppp constant 2021)": 63083.184400000006}, "rankings": {"Social Progress Index": 10, "Basic Human Needs": 18, "Foundations of Wellbeing": 14, "Opportunity": 10, "Nutrition and Medical Care": 16, "Water and Sanitation": 19, "Housing": 26, "Safety": 51, "Basic Education": 19, "Information and Communications": 25, "Health": 16, "Environmental Quality": 8, "Rights and Voice": 12, "Freedom and Choice": 9, "Inclusive Society": 11, "Advanced Education": 11, "Population": 82, "GDP per capita (US $ ppp constant 2021)": 15}}, "Egypt": {"bandera": "🇪🇬", "valores": {"Social Progress Index": 56.49, "Basic Human Needs": 82.43, "Foundations of Wellbeing": 43.29, "Opportunity": 43.76, "Nutrition and Medical Care": 87.16, "Water and Sanitation": 77.77, "Housing": 84.74, "Safety": 80.06, "Basic Education": 62.43, "Information and Communications": 65.58, "Health": 35.06, "Environmental Quality": 10.08, "Rights and Voice": 26.53, "Freedom and Choice": 67.7, "Inclusive Society": 38.29, "Advanced Education": 42.51, "Population": 116538258.0, "GDP per capita (US $ ppp constant 2021)": 16798.1516}, "rankings": {"Social Progress Index": 120, "Basic Human Needs": 70, "Foundations of Wellbeing": 163, "Opportunity": 129, "Nutrition and Medical Care": 71, "Water and Sanitation": 79, "Housing": 88, "Safety": 60, "Basic Education": 121, "Information and Communications": 105, "Health": 162, "Environmental Quality": 172, "Rights and Voice": 149, "Freedom and Choice": 106, "Inclusive Society": 148, "Advanced Education": 91, "Population": 14, "GDP per capita (US $ ppp constant 2021)": 81}}, "IR Iran": {"bandera": "🇮🇷", "valores": {"Social Progress Index": 62.160000000000004, "Basic Human Needs": 80.74, "Foundations of Wellbeing": 62.76, "Opportunity": 42.980000000000004, "Nutrition and Medical Care": 90.96000000000001, "Water and Sanitation": 75.39, "Housing": 82.35000000000001, "Safety": 74.26, "Basic Education": 70.74, "Information and Communications": 59.31, "Health": 63.54, "Environmental Quality": 57.45, "Rights and Voice": 31.13, "Freedom and Choice": 55.33, "Inclusive Society": 35.12, "Advanced Education": 50.34, "Population": 91567738.0, "GDP per capita (US $ ppp constant 2021)": 16224.035300000001}, "rankings": {"Social Progress Index": 103, "Basic Human Needs": 83, "Foundations of Wellbeing": 101, "Opportunity": 130, "Nutrition and Medical Care": 42, "Water and Sanitation": 93, "Housing": 93, "Safety": 86, "Basic Education": 95, "Information and Communications": 117, "Health": 57, "Environmental Quality": 125, "Rights and Voice": 141, "Freedom and Choice": 140, "Inclusive Society": 155, "Advanced Education": 58, "Population": 18, "GDP per capita (US $ ppp constant 2021)": 85}}, "New Zealand": {"bandera": "🇳🇿", "valores": {"Social Progress Index": 85.46000000000001, "Basic Human Needs": 86.19, "Foundations of Wellbeing": 86.02, "Opportunity": 84.17, "Nutrition and Medical Care": 91.97, "Water and Sanitation": 92.99, "Housing": 86.59, "Safety": 73.21000000000001, "Basic Education": 89.67, "Information and Communications": 92.60000000000001, "Health": 78.29, "Environmental Quality": 83.52, "Rights and Voice": 91.5, "Freedom and Choice": 83.98, "Inclusive Society": 84.35000000000001, "Advanced Education": 76.83, "Population": 5338500.0, "GDP per capita (US $ ppp constant 2021)": 48162.8611}, "rankings": {"Social Progress Index": 19, "Basic Human Needs": 48, "Foundations of Wellbeing": 22, "Opportunity": 13, "Nutrition and Medical Care": 29, "Water and Sanitation": 23, "Housing": 72, "Safety": 92, "Basic Education": 29, "Information and Communications": 8, "Health": 17, "Environmental Quality": 26, "Rights and Voice": 7, "Freedom and Choice": 28, "Inclusive Society": 12, "Advanced Education": 18, "Population": 121, "GDP per capita (US $ ppp constant 2021)": 30}}, "Spain": {"bandera": "🇪🇸", "valores": {"Social Progress Index": 85.4, "Basic Human Needs": 89.06, "Foundations of Wellbeing": 87.4, "Opportunity": 79.74, "Nutrition and Medical Care": 93.77, "Water and Sanitation": 90.82000000000001, "Housing": 87.12, "Safety": 84.53, "Basic Education": 89.53, "Information and Communications": 91.38, "Health": 83.09, "Environmental Quality": 85.58, "Rights and Voice": 83.12, "Freedom and Choice": 86.79, "Inclusive Society": 75.54, "Advanced Education": 73.53, "Population": 48807137.0, "GDP per capita (US $ ppp constant 2021)": 48373.045600000005}, "rankings": {"Social Progress Index": 20, "Basic Human Needs": 27, "Foundations of Wellbeing": 15, "Opportunity": 22, "Nutrition and Medical Care": 8, "Water and Sanitation": 35, "Housing": 69, "Safety": 21, "Basic Education": 32, "Information and Communications": 12, "Health": 7, "Environmental Quality": 21, "Rights and Voice": 27, "Freedom and Choice": 22, "Inclusive Society": 27, "Advanced Education": 24, "Population": 33, "GDP per capita (US $ ppp constant 2021)": 29}}, "Cabo Verde": {"bandera": "🇨🇻", "valores": {"Social Progress Index": 65.79, "Basic Human Needs": 72.24, "Foundations of Wellbeing": 61.92, "Opportunity": 63.22, "Nutrition and Medical Care": 81.12, "Water and Sanitation": 53.050000000000004, "Housing": 79.27, "Safety": 75.52, "Basic Education": 51.2, "Information and Communications": 77.82000000000001, "Health": 59.47, "Environmental Quality": 59.19, "Rights and Voice": 83.79, "Freedom and Choice": 77.63, "Inclusive Society": 64.52, "Advanced Education": 26.92, "Population": 524877.0, "GDP per capita (US $ ppp constant 2021)": 9907.5885}, "rankings": {"Social Progress Index": 94, "Basic Human Needs": 111, "Foundations of Wellbeing": 103, "Opportunity": 52, "Nutrition and Medical Care": 96, "Water and Sanitation": 130, "Housing": 100, "Safety": 83, "Basic Education": 146, "Information and Communications": 71, "Health": 67, "Environmental Quality": 118, "Rights and Voice": 25, "Freedom and Choice": 53, "Inclusive Society": 49, "Advanced Education": 119, "Population": 169, "GDP per capita (US $ ppp constant 2021)": 107}}, "Saudi Arabia": {"bandera": "🇸🇦", "valores": {"Social Progress Index": 69.8, "Basic Human Needs": 88.38, "Foundations of Wellbeing": 70.51, "Opportunity": 50.51, "Nutrition and Medical Care": 88.35000000000001, "Water and Sanitation": 92.37, "Housing": 94.29, "Safety": 78.5, "Basic Education": 88.61, "Information and Communications": 85.96000000000001, "Health": 66.26, "Environmental Quality": 41.21, "Rights and Voice": 27.16, "Freedom and Choice": 76.24, "Inclusive Society": 38.36, "Advanced Education": 60.29, "Population": 35300280.0, "GDP per capita (US $ ppp constant 2021)": 62676.698000000004}, "rankings": {"Social Progress Index": 68, "Basic Human Needs": 34, "Foundations of Wellbeing": 62, "Opportunity": 104, "Nutrition and Medical Care": 63, "Water and Sanitation": 28, "Housing": 7, "Safety": 66, "Basic Education": 37, "Information and Communications": 32, "Health": 47, "Environmental Quality": 166, "Rights and Voice": 146, "Freedom and Choice": 59, "Inclusive Society": 147, "Advanced Education": 42, "Population": 46, "GDP per capita (US $ ppp constant 2021)": 17}}, "Uruguay": {"bandera": "🇺🇾", "valores": {"Social Progress Index": 79.33, "Basic Human Needs": 83.97, "Foundations of Wellbeing": 78.27, "Opportunity": 75.73, "Nutrition and Medical Care": 88.66, "Water and Sanitation": 88.57000000000001, "Housing": 89.72, "Safety": 68.94, "Basic Education": 79.52, "Information and Communications": 86.84, "Health": 71.52, "Environmental Quality": 75.23, "Rights and Voice": 85.06, "Freedom and Choice": 82.86, "Inclusive Society": 81.92, "Advanced Education": 53.09, "Population": 3386588.0, "GDP per capita (US $ ppp constant 2021)": 32038.7727}, "rankings": {"Social Progress Index": 37, "Basic Human Needs": 63, "Foundations of Wellbeing": 37, "Opportunity": 33, "Nutrition and Medical Care": 61, "Water and Sanitation": 44, "Housing": 40, "Safety": 109, "Basic Education": 69, "Information and Communications": 26, "Health": 35, "Environmental Quality": 37, "Rights and Voice": 21, "Freedom and Choice": 33, "Inclusive Society": 17, "Advanced Education": 52, "Population": 133, "GDP per capita (US $ ppp constant 2021)": 52}}, "France": {"bandera": "🇫🇷", "valores": {"Social Progress Index": 85.07000000000001, "Basic Human Needs": 89.26, "Foundations of Wellbeing": 86.99, "Opportunity": 78.95, "Nutrition and Medical Care": 92.23, "Water and Sanitation": 92.83, "Housing": 90.60000000000001, "Safety": 81.4, "Basic Education": 90.25, "Information and Communications": 86.10000000000001, "Health": 81.27, "Environmental Quality": 90.34, "Rights and Voice": 84.0, "Freedom and Choice": 87.55, "Inclusive Society": 74.04, "Advanced Education": 70.22, "Population": 68516699.0, "GDP per capita (US $ ppp constant 2021)": 54464.981700000004}, "rankings": {"Social Progress Index": 23, "Basic Human Needs": 21, "Foundations of Wellbeing": 19, "Opportunity": 23, "Nutrition and Medical Care": 25, "Water and Sanitation": 24, "Housing": 32, "Safety": 49, "Basic Education": 27, "Information and Communications": 30, "Health": 11, "Environmental Quality": 14, "Rights and Voice": 23, "Freedom and Choice": 18, "Inclusive Society": 30, "Advanced Education": 27, "Population": 24, "GDP per capita (US $ ppp constant 2021)": 23}}, "Senegal": {"bandera": "🇸🇳", "valores": {"Social Progress Index": 55.61, "Basic Human Needs": 63.190000000000005, "Foundations of Wellbeing": 55.410000000000004, "Opportunity": 48.22, "Nutrition and Medical Care": 71.77, "Water and Sanitation": 60.31, "Housing": 54.68, "Safety": 65.99, "Basic Education": 51.620000000000005, "Information and Communications": 64.89, "Health": 45.84, "Environmental Quality": 59.300000000000004, "Rights and Voice": 66.06, "Freedom and Choice": 57.870000000000005, "Inclusive Society": 46.93, "Advanced Education": 22.0, "Population": 18501984.0, "GDP per capita (US $ ppp constant 2021)": 4495.8949}, "rankings": {"Social Progress Index": 123, "Basic Human Needs": 123, "Foundations of Wellbeing": 123, "Opportunity": 114, "Nutrition and Medical Care": 118, "Water and Sanitation": 121, "Housing": 132, "Safety": 125, "Basic Education": 143, "Information and Communications": 106, "Health": 128, "Environmental Quality": 116, "Rights and Voice": 66, "Freedom and Choice": 130, "Inclusive Society": 121, "Advanced Education": 130, "Population": 69, "GDP per capita (US $ ppp constant 2021)": 132}}, "Iraq": {"bandera": "🇮🇶", "valores": {"Social Progress Index": 57.08, "Basic Human Needs": 79.7, "Foundations of Wellbeing": 46.59, "Opportunity": 44.95, "Nutrition and Medical Care": 81.9, "Water and Sanitation": 75.2, "Housing": 87.60000000000001, "Safety": 74.11, "Basic Education": 49.06, "Information and Communications": 57.74, "Health": 45.89, "Environmental Quality": 33.67, "Rights and Voice": 38.75, "Freedom and Choice": 58.24, "Inclusive Society": 36.96, "Advanced Education": 45.84, "Population": 46042015.0, "GDP per capita (US $ ppp constant 2021)": 12725.0431}, "rankings": {"Social Progress Index": 119, "Basic Human Needs": 88, "Foundations of Wellbeing": 153, "Opportunity": 123, "Nutrition and Medical Care": 95, "Water and Sanitation": 95, "Housing": 63, "Safety": 87, "Basic Education": 150, "Information and Communications": 118, "Health": 127, "Environmental Quality": 171, "Rights and Voice": 122, "Freedom and Choice": 129, "Inclusive Society": 150, "Advanced Education": 78, "Population": 35, "GDP per capita (US $ ppp constant 2021)": 96}}, "Norway": {"bandera": "🇳🇴", "valores": {"Social Progress Index": 91.73, "Basic Human Needs": 91.54, "Foundations of Wellbeing": 92.43, "Opportunity": 91.22, "Nutrition and Medical Care": 92.60000000000001, "Water and Sanitation": 97.92, "Housing": 88.81, "Safety": 86.84, "Basic Education": 97.52, "Information and Communications": 96.16, "Health": 81.63, "Environmental Quality": 94.42, "Rights and Voice": 92.59, "Freedom and Choice": 92.59, "Inclusive Society": 89.86, "Advanced Education": 89.85000000000001, "Population": 5572272.0, "GDP per capita (US $ ppp constant 2021)": 91108.23700000001}, "rankings": {"Social Progress Index": 1, "Basic Human Needs": 7, "Foundations of Wellbeing": 1, "Opportunity": 2, "Nutrition and Medical Care": 21, "Water and Sanitation": 3, "Housing": 53, "Safety": 10, "Basic Education": 2, "Information and Communications": 2, "Health": 10, "Environmental Quality": 4, "Rights and Voice": 4, "Freedom and Choice": 1, "Inclusive Society": 3, "Advanced Education": 3, "Population": 118, "GDP per capita (US $ ppp constant 2021)": 5}}, "Argentina": {"bandera": "🇦🇷", "valores": {"Social Progress Index": 75.93, "Basic Human Needs": 81.56, "Foundations of Wellbeing": 74.04, "Opportunity": 72.18, "Nutrition and Medical Care": 88.22, "Water and Sanitation": 83.7, "Housing": 87.2, "Safety": 67.11, "Basic Education": 76.03, "Information and Communications": 80.03, "Health": 67.46000000000001, "Environmental Quality": 72.64, "Rights and Voice": 69.71000000000001, "Freedom and Choice": 79.95, "Inclusive Society": 76.55, "Advanced Education": 62.51, "Population": 45696159.0, "GDP per capita (US $ ppp constant 2021)": 26547.050300000003}, "rankings": {"Social Progress Index": 42, "Basic Human Needs": 79, "Foundations of Wellbeing": 46, "Opportunity": 38, "Nutrition and Medical Care": 65, "Water and Sanitation": 54, "Housing": 67, "Safety": 114, "Basic Education": 82, "Information and Communications": 60, "Health": 43, "Environmental Quality": 44, "Rights and Voice": 54, "Freedom and Choice": 42, "Inclusive Society": 25, "Advanced Education": 36, "Population": 36, "GDP per capita (US $ ppp constant 2021)": 60}}, "Algeria": {"bandera": "🇩🇿", "valores": {"Social Progress Index": 67.62, "Basic Human Needs": 85.37, "Foundations of Wellbeing": 65.36, "Opportunity": 52.120000000000005, "Nutrition and Medical Care": 87.96000000000001, "Water and Sanitation": 83.74, "Housing": 89.91, "Safety": 79.89, "Basic Education": 77.51, "Information and Communications": 67.93, "Health": 58.800000000000004, "Environmental Quality": 57.21, "Rights and Voice": 43.39, "Freedom and Choice": 72.47, "Inclusive Society": 50.49, "Advanced Education": 42.14, "Population": 46814308.0, "GDP per capita (US $ ppp constant 2021)": 15442.1244}, "rankings": {"Social Progress Index": 79, "Basic Human Needs": 53, "Foundations of Wellbeing": 88, "Opportunity": 98, "Nutrition and Medical Care": 66, "Water and Sanitation": 52, "Housing": 37, "Safety": 62, "Basic Education": 76, "Information and Communications": 101, "Health": 70, "Environmental Quality": 129, "Rights and Voice": 113, "Freedom and Choice": 83, "Inclusive Society": 109, "Advanced Education": 92, "Population": 34, "GDP per capita (US $ ppp constant 2021)": 88}}, "Austria": {"bandera": "🇦🇹", "valores": {"Social Progress Index": 87.77, "Basic Human Needs": 92.01, "Foundations of Wellbeing": 87.67, "Opportunity": 83.64, "Nutrition and Medical Care": 93.51, "Water and Sanitation": 96.0, "Housing": 92.49, "Safety": 86.06, "Basic Education": 92.16, "Information and Communications": 88.69, "Health": 77.78, "Environmental Quality": 92.04, "Rights and Voice": 85.73, "Freedom and Choice": 89.46000000000001, "Inclusive Society": 77.8, "Advanced Education": 81.55, "Population": 9178482.0, "GDP per capita (US $ ppp constant 2021)": 63314.4628}, "rankings": {"Social Progress Index": 12, "Basic Human Needs": 4, "Foundations of Wellbeing": 13, "Opportunity": 14, "Nutrition and Medical Care": 9, "Water and Sanitation": 9, "Housing": 15, "Safety": 12, "Basic Education": 14, "Information and Communications": 20, "Health": 19, "Environmental Quality": 11, "Rights and Voice": 18, "Freedom and Choice": 12, "Inclusive Society": 23, "Advanced Education": 8, "Population": 99, "GDP per capita (US $ ppp constant 2021)": 13}}, "Jordan": {"bandera": "🇯🇴", "valores": {"Social Progress Index": 68.75, "Basic Human Needs": 83.16, "Foundations of Wellbeing": 69.83, "Opportunity": 53.27, "Nutrition and Medical Care": 84.49, "Water and Sanitation": 79.88, "Housing": 87.69, "Safety": 80.59, "Basic Education": 75.26, "Information and Communications": 75.36, "Health": 65.31, "Environmental Quality": 63.38, "Rights and Voice": 55.04, "Freedom and Choice": 72.59, "Inclusive Society": 36.230000000000004, "Advanced Education": 49.22, "Population": 11552876.0, "GDP per capita (US $ ppp constant 2021)": 9520.250600000001}, "rankings": {"Social Progress Index": 74, "Basic Human Needs": 69, "Foundations of Wellbeing": 66, "Opportunity": 90, "Nutrition and Medical Care": 87, "Water and Sanitation": 71, "Housing": 61, "Safety": 56, "Basic Education": 85, "Information and Communications": 77, "Health": 53, "Environmental Quality": 92, "Rights and Voice": 93, "Freedom and Choice": 81, "Inclusive Society": 151, "Advanced Education": 63, "Population": 84, "GDP per capita (US $ ppp constant 2021)": 110}}, "Portugal": {"bandera": "🇵🇹", "valores": {"Social Progress Index": 84.44, "Basic Human Needs": 89.08, "Foundations of Wellbeing": 83.37, "Opportunity": 80.88, "Nutrition and Medical Care": 93.99, "Water and Sanitation": 93.85000000000001, "Housing": 85.01, "Safety": 83.47, "Basic Education": 83.07000000000001, "Information and Communications": 87.58, "Health": 77.69, "Environmental Quality": 85.15, "Rights and Voice": 80.0, "Freedom and Choice": 87.77, "Inclusive Society": 83.76, "Advanced Education": 71.98, "Population": 10701636.0, "GDP per capita (US $ ppp constant 2021)": 41883.8514}, "rankings": {"Social Progress Index": 26, "Basic Human Needs": 26, "Foundations of Wellbeing": 27, "Opportunity": 19, "Nutrition and Medical Care": 7, "Water and Sanitation": 16, "Housing": 84, "Safety": 33, "Basic Education": 54, "Information and Communications": 24, "Health": 20, "Environmental Quality": 23, "Rights and Voice": 34, "Freedom and Choice": 15, "Inclusive Society": 15, "Advanced Education": 25, "Population": 90, "GDP per capita (US $ ppp constant 2021)": 38}}, "Congo DR": {"bandera": "🇨🇩", "valores": {"Social Progress Index": 39.44, "Basic Human Needs": 40.11, "Foundations of Wellbeing": 45.160000000000004, "Opportunity": 33.03, "Nutrition and Medical Care": 43.300000000000004, "Water and Sanitation": 43.47, "Housing": 28.64, "Safety": 45.050000000000004, "Basic Education": 49.36, "Information and Communications": 32.5, "Health": 38.92, "Environmental Quality": 59.88, "Rights and Voice": 35.19, "Freedom and Choice": 42.61, "Inclusive Society": 31.69, "Advanced Education": 22.64, "Population": 109276265.0, "GDP per capita (US $ ppp constant 2021)": 1504.1437}, "rankings": {"Social Progress Index": 165, "Basic Human Needs": 166, "Foundations of Wellbeing": 158, "Opportunity": 157, "Nutrition and Medical Care": 168, "Water and Sanitation": 153, "Housing": 167, "Safety": 164, "Basic Education": 149, "Information and Communications": 165, "Health": 155, "Environmental Quality": 110, "Rights and Voice": 128, "Freedom and Choice": 163, "Inclusive Society": 160, "Advanced Education": 125, "Population": 16, "GDP per capita (US $ ppp constant 2021)": 162}}, "Uzbekistan": {"bandera": "🇺🇿", "valores": {"Social Progress Index": 66.44, "Basic Human Needs": 85.76, "Foundations of Wellbeing": 61.84, "Opportunity": 51.730000000000004, "Nutrition and Medical Care": 91.01, "Water and Sanitation": 76.14, "Housing": 88.93, "Safety": 86.96000000000001, "Basic Education": 89.3, "Information and Communications": 73.47, "Health": 48.36, "Environmental Quality": 36.25, "Rights and Voice": 32.1, "Freedom and Choice": 75.52, "Inclusive Society": 53.07, "Advanced Education": 46.21, "Population": 36361859.0, "GDP per capita (US $ ppp constant 2021)": 10450.205100000001}, "rankings": {"Social Progress Index": 90, "Basic Human Needs": 52, "Foundations of Wellbeing": 105, "Opportunity": 101, "Nutrition and Medical Care": 41, "Water and Sanitation": 86, "Housing": 48, "Safety": 9, "Basic Education": 33, "Information and Communications": 83, "Health": 116, "Environmental Quality": 169, "Rights and Voice": 137, "Freedom and Choice": 63, "Inclusive Society": 89, "Advanced Education": 74, "Population": 44, "GDP per capita (US $ ppp constant 2021)": 102}}, "Colombia": {"bandera": "🇨🇴", "valores": {"Social Progress Index": 69.93, "Basic Human Needs": 79.06, "Foundations of Wellbeing": 69.88, "Opportunity": 60.86, "Nutrition and Medical Care": 88.34, "Water and Sanitation": 82.52, "Housing": 82.18, "Safety": 63.190000000000005, "Basic Education": 67.48, "Information and Communications": 74.32000000000001, "Health": 66.29, "Environmental Quality": 71.42, "Rights and Voice": 62.32, "Freedom and Choice": 74.60000000000001, "Inclusive Society": 58.370000000000005, "Advanced Education": 48.160000000000004, "Population": 52886363.0, "GDP per capita (US $ ppp constant 2021)": 18503.6706}, "rankings": {"Social Progress Index": 67, "Basic Human Needs": 92, "Foundations of Wellbeing": 65, "Opportunity": 58, "Nutrition and Medical Care": 64, "Water and Sanitation": 62, "Housing": 94, "Safety": 134, "Basic Education": 108, "Information and Communications": 79, "Health": 46, "Environmental Quality": 51, "Rights and Voice": 75, "Freedom and Choice": 71, "Inclusive Society": 67, "Advanced Education": 68, "Population": 29, "GDP per capita (US $ ppp constant 2021)": 77}}, "England": {"bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "valores": {"Social Progress Index": 85.54, "Basic Human Needs": 89.04, "Foundations of Wellbeing": 87.11, "Opportunity": 80.48, "Nutrition and Medical Care": 91.28, "Water and Sanitation": 94.4, "Housing": 88.7, "Safety": 81.79, "Basic Education": 91.77, "Information and Communications": 91.13, "Health": 74.56, "Environmental Quality": 90.98, "Rights and Voice": 82.54, "Freedom and Choice": 87.74, "Inclusive Society": 73.88, "Advanced Education": 77.78, "Population": 69226000.0, "GDP per capita (US $ ppp constant 2021)": 52517.9849}, "rankings": {"Social Progress Index": 18, "Basic Human Needs": 28, "Foundations of Wellbeing": 18, "Opportunity": 20, "Nutrition and Medical Care": 39, "Water and Sanitation": 13, "Housing": 55, "Safety": 47, "Basic Education": 20, "Information and Communications": 14, "Health": 32, "Environmental Quality": 13, "Rights and Voice": 29, "Freedom and Choice": 16, "Inclusive Society": 31, "Advanced Education": 15, "Population": 22, "GDP per capita (US $ ppp constant 2021)": 26}}, "Croatia": {"bandera": "🇭🇷", "valores": {"Social Progress Index": 79.32000000000001, "Basic Human Needs": 88.10000000000001, "Foundations of Wellbeing": 78.4, "Opportunity": 71.44, "Nutrition and Medical Care": 89.39, "Water and Sanitation": 87.94, "Housing": 91.76, "Safety": 83.32000000000001, "Basic Education": 88.18, "Information and Communications": 84.93, "Health": 68.07000000000001, "Environmental Quality": 72.42, "Rights and Voice": 75.25, "Freedom and Choice": 74.79, "Inclusive Society": 69.69, "Advanced Education": 66.04, "Population": 3866300.0, "GDP per capita (US $ ppp constant 2021)": 42633.7667}, "rankings": {"Social Progress Index": 38, "Basic Human Needs": 37, "Foundations of Wellbeing": 35, "Opportunity": 40, "Nutrition and Medical Care": 57, "Water and Sanitation": 45, "Housing": 18, "Safety": 34, "Basic Education": 38, "Information and Communications": 38, "Health": 41, "Environmental Quality": 45, "Rights and Voice": 42, "Freedom and Choice": 70, "Inclusive Society": 38, "Advanced Education": 33, "Population": 129, "GDP per capita (US $ ppp constant 2021)": 37}}, "Ghana": {"bandera": "🇬🇭", "valores": {"Social Progress Index": 59.35, "Basic Human Needs": 62.02, "Foundations of Wellbeing": 60.25, "Opportunity": 55.79, "Nutrition and Medical Care": 75.59, "Water and Sanitation": 52.08, "Housing": 56.82, "Safety": 63.58, "Basic Education": 65.96000000000001, "Information and Communications": 71.86, "Health": 48.29, "Environmental Quality": 54.88, "Rights and Voice": 70.5, "Freedom and Choice": 63.42, "Inclusive Society": 52.620000000000005, "Advanced Education": 36.63, "Population": 34427414.0, "GDP per capita (US $ ppp constant 2021)": 7061.934}, "rankings": {"Social Progress Index": 108, "Basic Human Needs": 126, "Foundations of Wellbeing": 108, "Opportunity": 79, "Nutrition and Medical Care": 109, "Water and Sanitation": 131, "Housing": 128, "Safety": 132, "Basic Education": 111, "Information and Communications": 88, "Health": 117, "Environmental Quality": 143, "Rights and Voice": 49, "Freedom and Choice": 122, "Inclusive Society": 92, "Advanced Education": 102, "Population": 48, "GDP per capita (US $ ppp constant 2021)": 116}}, "Panama": {"bandera": "🇵🇦", "valores": {"Social Progress Index": 72.3, "Basic Human Needs": 81.69, "Foundations of Wellbeing": 71.78, "Opportunity": 63.43, "Nutrition and Medical Care": 81.93, "Water and Sanitation": 80.57000000000001, "Housing": 91.02, "Safety": 73.24, "Basic Education": 73.31, "Information and Communications": 71.68, "Health": 71.18, "Environmental Quality": 70.93, "Rights and Voice": 67.25, "Freedom and Choice": 76.2, "Inclusive Society": 60.46, "Advanced Education": 49.81, "Population": 4515577.0, "GDP per capita (US $ ppp constant 2021)": 36426.007900000004}, "rankings": {"Social Progress Index": 55, "Basic Human Needs": 78, "Foundations of Wellbeing": 58, "Opportunity": 51, "Nutrition and Medical Care": 94, "Water and Sanitation": 67, "Housing": 23, "Safety": 91, "Basic Education": 90, "Information and Communications": 90, "Health": 36, "Environmental Quality": 55, "Rights and Voice": 63, "Freedom and Choice": 60, "Inclusive Society": 61, "Advanced Education": 60, "Population": 128, "GDP per capita (US $ ppp constant 2021)": 47}}, "Curaçao": {"bandera": "🇨🇼", "valores": {"Social Progress Index": null, "Basic Human Needs": null, "Foundations of Wellbeing": null, "Opportunity": null, "Nutrition and Medical Care": null, "Water and Sanitation": null, "Housing": null, "Safety": null, "Basic Education": null, "Information and Communications": null, "Health": null, "Environmental Quality": null, "Rights and Voice": null, "Freedom and Choice": null, "Inclusive Society": null, "Advanced Education": null, "Population": null, "GDP per capita (US $ ppp constant 2021)": null}, "rankings": {"Social Progress Index": null, "Basic Human Needs": null, "Foundations of Wellbeing": null, "Opportunity": null, "Nutrition and Medical Care": null, "Water and Sanitation": null, "Housing": null, "Safety": null, "Basic Education": null, "Information and Communications": null, "Health": null, "Environmental Quality": null, "Rights and Voice": null, "Freedom and Choice": null, "Inclusive Society": null, "Advanced Education": null, "Population": null, "GDP per capita (US $ ppp constant 2021)": null}, "sin_datos": true}};
+const PARTIDOS = [{"fecha": "Thursday, June 11, 2026", "hora": "15:00", "equipo1": "Mexico", "equipo2": "South Africa", "grupo": "Group A", "estadio": "Mexico City Stadium"}, {"fecha": "Thursday, June 11, 2026", "hora": "22:00", "equipo1": "Korea Republic", "equipo2": "Czechia", "grupo": "Group A", "estadio": "Estadio Guadalajara"}, {"fecha": "Friday, June 12, 2026", "hora": "15:00", "equipo1": "Canada", "equipo2": "Bosnia and Herzegovina", "grupo": "Group B", "estadio": "Toronto Stadium"}, {"fecha": "Friday, June 12, 2026", "hora": "21:00", "equipo1": "USA", "equipo2": "Paraguay", "grupo": "Group D", "estadio": "Los Angeles Stadium"}, {"fecha": "Saturday, June 13, 2026", "hora": "21:00", "equipo1": "Haiti", "equipo2": "Scotland", "grupo": "Group C", "estadio": "Boston Stadium"}, {"fecha": "Saturday, June 13, 2026", "hora": "00:00", "equipo1": "Australia", "equipo2": "Türkiye", "grupo": "Group D", "estadio": "BC Place Vancouver"}, {"fecha": "Saturday, June 13, 2026", "hora": "18:00", "equipo1": "Brazil", "equipo2": "Morocco", "grupo": "Group C", "estadio": "New York New Jersey Stadium"}, {"fecha": "Saturday, June 13, 2026", "hora": "15:00", "equipo1": "Qatar", "equipo2": "Switzerland", "grupo": "Group B", "estadio": "San Francisco Bay Area Stadium"}, {"fecha": "Sunday, June 14, 2026", "hora": "19:00", "equipo1": "Côte d'Ivoire", "equipo2": "Ecuador", "grupo": "Group E", "estadio": "Philadelphia Stadium"}, {"fecha": "Sunday, June 14, 2026", "hora": "13:00", "equipo1": "Germany", "equipo2": "Curaçao", "grupo": "Group E", "estadio": "Houston Stadium"}, {"fecha": "Sunday, June 14, 2026", "hora": "16:00", "equipo1": "Netherlands", "equipo2": "Japan", "grupo": "Group F", "estadio": "Dallas Stadium"}, {"fecha": "Sunday, June 14, 2026", "hora": "22:00", "equipo1": "Sweden", "equipo2": "Tunisia", "grupo": "Group F", "estadio": "Estadio Monterrey"}, {"fecha": "Monday, June 15, 2026", "hora": "18:00", "equipo1": "Saudi Arabia", "equipo2": "Uruguay", "grupo": "Group H", "estadio": "Miami Stadium"}, {"fecha": "Monday, June 15, 2026", "hora": "12:00", "equipo1": "Spain", "equipo2": "Cabo Verde", "grupo": "Group H", "estadio": "Atlanta Stadium"}, {"fecha": "Monday, June 15, 2026", "hora": "21:00", "equipo1": "IR Iran", "equipo2": "New Zealand", "grupo": "Group G", "estadio": "Los Angeles Stadium"}, {"fecha": "Monday, June 15, 2026", "hora": "15:00", "equipo1": "Belgium", "equipo2": "Egypt", "grupo": "Group G", "estadio": "Seattle Stadium"}, {"fecha": "Tuesday, June 16, 2026", "hora": "15:00", "equipo1": "France", "equipo2": "Senegal", "grupo": "Group I", "estadio": "New York New Jersey Stadium"}, {"fecha": "Tuesday, June 16, 2026", "hora": "18:00", "equipo1": "Iraq", "equipo2": "Norway", "grupo": "Group I", "estadio": "Boston Stadium"}, {"fecha": "Tuesday, June 16, 2026", "hora": "21:00", "equipo1": "Argentina", "equipo2": "Algeria", "grupo": "Group J", "estadio": "Kansas City Stadium"}, {"fecha": "Tuesday, June 16, 2026", "hora": "00:00", "equipo1": "Austria", "equipo2": "Jordan", "grupo": "Group J", "estadio": "San Francisco Bay Area Stadium"}, {"fecha": "Wednesday, June 17, 2026", "hora": "19:00", "equipo1": "Ghana", "equipo2": "Panama", "grupo": "Group L", "estadio": "Toronto Stadium"}, {"fecha": "Wednesday, June 17, 2026", "hora": "16:00", "equipo1": "England", "equipo2": "Croatia", "grupo": "Group L", "estadio": "Dallas Stadium"}, {"fecha": "Wednesday, June 17, 2026", "hora": "13:00", "equipo1": "Portugal", "equipo2": "Congo DR", "grupo": "Group K", "estadio": "Houston Stadium"}, {"fecha": "Wednesday, June 17, 2026", "hora": "22:00", "equipo1": "Uzbekistan", "equipo2": "Colombia", "grupo": "Group K", "estadio": "Mexico City Stadium"}, {"fecha": "Thursday, June 18, 2026", "hora": "12:00", "equipo1": "Czechia", "equipo2": "South Africa", "grupo": "Group A", "estadio": "Atlanta Stadium"}, {"fecha": "Thursday, June 18, 2026", "hora": "15:00", "equipo1": "Switzerland", "equipo2": "Bosnia and Herzegovina", "grupo": "Group B", "estadio": "Los Angeles Stadium"}, {"fecha": "Thursday, June 18, 2026", "hora": "18:00", "equipo1": "Canada", "equipo2": "Qatar", "grupo": "Group B", "estadio": "BC Place Vancouver"}, {"fecha": "Thursday, June 18, 2026", "hora": "21:00", "equipo1": "Mexico", "equipo2": "Korea Republic", "grupo": "Group A", "estadio": "Estadio Guadalajara"}, {"fecha": "Friday, June 19, 2026", "hora": "21:00", "equipo1": "Brazil", "equipo2": "Haiti", "grupo": "Group C", "estadio": "Philadelphia Stadium"}, {"fecha": "Friday, June 19, 2026", "hora": "18:00", "equipo1": "Scotland", "equipo2": "Morocco", "grupo": "Group C", "estadio": "Boston Stadium"}, {"fecha": "Friday, June 19, 2026", "hora": "00:00", "equipo1": "Türkiye", "equipo2": "Paraguay", "grupo": "Group D", "estadio": "San Francisco Bay Area Stadium"}, {"fecha": "Friday, June 19, 2026", "hora": "15:00", "equipo1": "USA", "equipo2": "Australia", "grupo": "Group D", "estadio": "Seattle Stadium"}, {"fecha": "Saturday, June 20, 2026", "hora": "16:00", "equipo1": "Germany", "equipo2": "Côte d'Ivoire", "grupo": "Group E", "estadio": "Toronto Stadium"}, {"fecha": "Saturday, June 20, 2026", "hora": "22:00", "equipo1": "Ecuador", "equipo2": "Curaçao", "grupo": "Group E", "estadio": "Kansas City Stadium"}, {"fecha": "Saturday, June 20, 2026", "hora": "13:00", "equipo1": "Netherlands", "equipo2": "Sweden", "grupo": "Group F", "estadio": "Houston Stadium"}, {"fecha": "Saturday, June 20, 2026", "hora": "00:00", "equipo1": "Tunisia", "equipo2": "Japan", "grupo": "Group F", "estadio": "Estadio Monterrey"}, {"fecha": "Sunday, June 21, 2026", "hora": "18:00", "equipo1": "Uruguay", "equipo2": "Cabo Verde", "grupo": "Group H", "estadio": "Miami Stadium"}, {"fecha": "Sunday, June 21, 2026", "hora": "12:00", "equipo1": "Spain", "equipo2": "Saudi Arabia", "grupo": "Group H", "estadio": "Atlanta Stadium"}, {"fecha": "Sunday, June 21, 2026", "hora": "15:00", "equipo1": "Belgium", "equipo2": "IR Iran", "grupo": "Group G", "estadio": "Los Angeles Stadium"}, {"fecha": "Sunday, June 21, 2026", "hora": "21:00", "equipo1": "New Zealand", "equipo2": "Egypt", "grupo": "Group G", "estadio": "BC Place Vancouver"}, {"fecha": "Monday, June 22, 2026", "hora": "20:00", "equipo1": "Norway", "equipo2": "Senegal", "grupo": "Group I", "estadio": "New York New Jersey Stadium"}, {"fecha": "Monday, June 22, 2026", "hora": "17:00", "equipo1": "France", "equipo2": "Iraq", "grupo": "Group I", "estadio": "Philadelphia Stadium"}, {"fecha": "Monday, June 22, 2026", "hora": "13:00", "equipo1": "Argentina", "equipo2": "Austria", "grupo": "Group J", "estadio": "Dallas Stadium"}, {"fecha": "Monday, June 22, 2026", "hora": "23:00", "equipo1": "Jordan", "equipo2": "Algeria", "grupo": "Group J", "estadio": "San Francisco Bay Area Stadium"}, {"fecha": "Tuesday, June 23, 2026", "hora": "16:00", "equipo1": "England", "equipo2": "Ghana", "grupo": "Group L", "estadio": "Boston Stadium"}, {"fecha": "Tuesday, June 23, 2026", "hora": "19:00", "equipo1": "Panama", "equipo2": "Croatia", "grupo": "Group L", "estadio": "Toronto Stadium"}, {"fecha": "Tuesday, June 23, 2026", "hora": "13:00", "equipo1": "Portugal", "equipo2": "Uzbekistan", "grupo": "Group K", "estadio": "Houston Stadium"}, {"fecha": "Tuesday, June 23, 2026", "hora": "22:00", "equipo1": "Colombia", "equipo2": "Congo DR", "grupo": "Group K", "estadio": "Estadio Guadalajara"}, {"fecha": "Wednesday, June 24, 2026", "hora": "18:00", "equipo1": "Scotland", "equipo2": "Brazil", "grupo": "Group C", "estadio": "Miami Stadium"}, {"fecha": "Wednesday, June 24, 2026", "hora": "18:00", "equipo1": "Morocco", "equipo2": "Haiti", "grupo": "Group C", "estadio": "Atlanta Stadium"}, {"fecha": "Wednesday, June 24, 2026", "hora": "15:00", "equipo1": "Switzerland", "equipo2": "Canada", "grupo": "Group B", "estadio": "BC Place Vancouver"}, {"fecha": "Wednesday, June 24, 2026", "hora": "15:00", "equipo1": "Bosnia and Herzegovina", "equipo2": "Qatar", "grupo": "Group B", "estadio": "Seattle Stadium"}, {"fecha": "Wednesday, June 24, 2026", "hora": "21:00", "equipo1": "Czechia", "equipo2": "Mexico", "grupo": "Group A", "estadio": "Mexico City Stadium"}, {"fecha": "Wednesday, June 24, 2026", "hora": "21:00", "equipo1": "South Africa", "equipo2": "Korea Republic", "grupo": "Group A", "estadio": "Estadio Monterrey"}, {"fecha": "Thursday, June 25, 2026", "hora": "16:00", "equipo1": "Curaçao", "equipo2": "Côte d'Ivoire", "grupo": "Group E", "estadio": "Philadelphia Stadium"}, {"fecha": "Thursday, June 25, 2026", "hora": "16:00", "equipo1": "Ecuador", "equipo2": "Germany", "grupo": "Group E", "estadio": "New York New Jersey Stadium"}, {"fecha": "Thursday, June 25, 2026", "hora": "19:00", "equipo1": "Japan", "equipo2": "Sweden", "grupo": "Group F", "estadio": "Dallas Stadium"}, {"fecha": "Thursday, June 25, 2026", "hora": "19:00", "equipo1": "Tunisia", "equipo2": "Netherlands", "grupo": "Group F", "estadio": "Kansas City Stadium"}, {"fecha": "Thursday, June 25, 2026", "hora": "22:00", "equipo1": "Türkiye", "equipo2": "USA", "grupo": "Group D", "estadio": "Los Angeles Stadium"}, {"fecha": "Thursday, June 25, 2026", "hora": "22:00", "equipo1": "Paraguay", "equipo2": "Australia", "grupo": "Group D", "estadio": "San Francisco Bay Area Stadium"}, {"fecha": "Friday, June 26, 2026", "hora": "15:00", "equipo1": "Norway", "equipo2": "France", "grupo": "Group I", "estadio": "Boston Stadium"}, {"fecha": "Friday, June 26, 2026", "hora": "15:00", "equipo1": "Senegal", "equipo2": "Iraq", "grupo": "Group I", "estadio": "Toronto Stadium"}, {"fecha": "Friday, June 26, 2026", "hora": "23:00", "equipo1": "Egypt", "equipo2": "IR Iran", "grupo": "Group G", "estadio": "Seattle Stadium"}, {"fecha": "Friday, June 26, 2026", "hora": "23:00", "equipo1": "New Zealand", "equipo2": "Belgium", "grupo": "Group G", "estadio": "BC Place Vancouver"}, {"fecha": "Friday, June 26, 2026", "hora": "20:00", "equipo1": "Cabo Verde", "equipo2": "Saudi Arabia", "grupo": "Group H", "estadio": "Houston Stadium"}, {"fecha": "Friday, June 26, 2026", "hora": "20:00", "equipo1": "Uruguay", "equipo2": "Spain", "grupo": "Group H", "estadio": "Estadio Guadalajara"}, {"fecha": "Saturday, June 27, 2026", "hora": "17:00", "equipo1": "Panama", "equipo2": "England", "grupo": "Group L", "estadio": "New York New Jersey Stadium"}, {"fecha": "Saturday, June 27, 2026", "hora": "17:00", "equipo1": "Croatia", "equipo2": "Ghana", "grupo": "Group L", "estadio": "Philadelphia Stadium"}, {"fecha": "Saturday, June 27, 2026", "hora": "22:00", "equipo1": "Algeria", "equipo2": "Austria", "grupo": "Group J", "estadio": "Kansas City Stadium"}, {"fecha": "Saturday, June 27, 2026", "hora": "22:00", "equipo1": "Jordan", "equipo2": "Argentina", "grupo": "Group J", "estadio": "Dallas Stadium"}, {"fecha": "Saturday, June 27, 2026", "hora": "19:30", "equipo1": "Colombia", "equipo2": "Portugal", "grupo": "Group K", "estadio": "Miami Stadium"}, {"fecha": "Saturday, June 27, 2026", "hora": "19:30", "equipo1": "Congo DR", "equipo2": "Uzbekistan", "grupo": "Group K", "estadio": "Atlanta Stadium"}];
+
+
+// === CATEGORÍAS ===
+const DIMENSIONES = [
+  "Basic Human Needs",
+  "Foundations of Wellbeing",
+  "Opportunity"
+];
+const COMPONENTES = [
+  "Nutrition and Medical Care",
+  "Water and Sanitation",
+  "Housing",
+  "Safety",
+  "Basic Education",
+  "Information and Communications",
+  "Health",
+  "Environmental Quality",
+  "Rights and Voice",
+  "Freedom and Choice",
+  "Inclusive Society",
+  "Advanced Education"
+];
+const CONTEXTO = [
+  { key: "GDP per capita (US $ ppp constant 2021)", label: "GDP per capita (US$ PPP 2021)", fmt: "money" },
+  { key: "Population", label: "Population", fmt: "pop" }
+];
+
+// === HELPERS DE FORMATO ===
+function fmtScore(v) {
+  if (v === null || v === undefined) return null;
+  return v.toFixed(2);
+}
+function fmtMoney(v) {
+  if (v === null || v === undefined) return null;
+  return "$" + Math.round(v).toLocaleString("en-US");
+}
+function fmtPop(v) {
+  if (v === null || v === undefined) return null;
+  if (v >= 1e9) return (v/1e9).toFixed(2) + " B";
+  if (v >= 1e6) return (v/1e6).toFixed(2) + " M";
+  if (v >= 1e3) return (v/1e3).toFixed(1) + " K";
+  return Math.round(v).toLocaleString("en-US");
+}
+
+// === POBLAR SELECTORES ===
+const selGrupo = document.getElementById("sel-grupo");
+const selPartido = document.getElementById("sel-partido");
+
+const gruposUnicos = [...new Set(PARTIDOS.map(p => p.grupo))].sort();
+gruposUnicos.forEach(g => {
+  const opt = document.createElement("option");
+  opt.value = g; opt.textContent = g;
+  selGrupo.appendChild(opt);
+});
+
+function poblarPartidos(filtroGrupo) {
+  selPartido.innerHTML = "";
+  const lista = filtroGrupo === "todos" ? PARTIDOS : PARTIDOS.filter(p => p.grupo === filtroGrupo);
+  lista.forEach((p, idx) => {
+    const opt = document.createElement("option");
+    opt.value = PARTIDOS.indexOf(p);
+    const fechaCorta = p.fecha.replace(/^[A-Za-záéíóú]+,\s+/, "");
+    opt.textContent = `${p.grupo} · ${p.equipo1} vs ${p.equipo2} · ${fechaCorta}`;
+    selPartido.appendChild(opt);
+  });
+  if (selPartido.options.length > 0) {
+    selPartido.selectedIndex = 0;
+    renderPartido(PARTIDOS[parseInt(selPartido.value)]);
+  }
+}
+
+selGrupo.addEventListener("change", () => poblarPartidos(selGrupo.value));
+selPartido.addEventListener("change", () => {
+  renderPartido(PARTIDOS[parseInt(selPartido.value)]);
+});
+
+// === RENDER ===
+function renderPartido(p) {
+  const A = PAISES_DATA[p.equipo1];
+  const B = PAISES_DATA[p.equipo2];
+
+  // Marcador
+  document.getElementById("flag-1").textContent = A.bandera;
+  document.getElementById("flag-2").textContent = B.bandera;
+  document.getElementById("name-1").textContent = p.equipo1;
+  document.getElementById("name-2").textContent = p.equipo2;
+
+  const ipsA = A.valores["Social Progress Index"];
+  const ipsB = B.valores["Social Progress Index"];
+  const rA   = A.rankings["Social Progress Index"];
+  const rB   = B.rankings["Social Progress Index"];
+
+  document.getElementById("mini-1").textContent = ipsA !== null ? `SPI ${ipsA.toFixed(1)} · #${rA}` : "No SPI data";
+  document.getElementById("mini-2").textContent = ipsB !== null ? `SPI ${ipsB.toFixed(1)} · #${rB}` : "No SPI data";
+
+  // Meta
+  document.getElementById("meta-grupo").textContent = p.grupo;
+  document.getElementById("meta-fecha-hora").textContent = `${p.fecha} · ${p.hora}`;
+  document.getElementById("meta-estadio").textContent = `📍 ${p.estadio}`;
+
+  // Hero IPS
+  renderHero("hero-left", "ips-1", "ips-rank-1", ipsA, rA, ipsA, ipsB);
+  renderHero("hero-right", "ips-2", "ips-rank-2", ipsB, rB, ipsB, ipsA);
+
+  // Componentes
+  const compDiv = document.getElementById("componentes");
+  compDiv.innerHTML = "";
+  COMPONENTES.forEach(k => compDiv.appendChild(renderFila(k, k, A, B, "score")));
+
+  // Marcador final del partido (solo cuenta los 12 componentes)
+  renderMarcadorFinal(p, A, B);
+
+  // Contexto
+  const ctxDiv = document.getElementById("contexto");
+  ctxDiv.innerHTML = "";
+  CONTEXTO.forEach(c => ctxDiv.appendChild(renderFila(c.key, c.label, A, B, c.fmt)));
+}
+
+function renderMarcadorFinal(p, A, B) {
+  let ganadosA = 0, ganadosB = 0, empates = 0, sinDatos = 0;
+  COMPONENTES.forEach(k => {
+    const vA = A.valores[k];
+    const vB = B.valores[k];
+    if (vA === null || vB === null) {
+      // Si uno tiene dato y el otro no, gana el que tiene dato
+      if (vA !== null && vB === null) ganadosA++;
+      else if (vB !== null && vA === null) ganadosB++;
+      else sinDatos++;
+    } else {
+      if (vA > vB) ganadosA++;
+      else if (vB > vA) ganadosB++;
+      else empates++;
+    }
+  });
+
+  document.getElementById("final-flag-1").textContent = A.bandera;
+  document.getElementById("final-flag-2").textContent = B.bandera;
+  document.getElementById("final-name-1").textContent = p.equipo1;
+  document.getElementById("final-name-2").textContent = p.equipo2;
+  document.getElementById("final-score-1").textContent = ganadosA;
+  document.getElementById("final-score-2").textContent = ganadosB;
+
+  const sideL = document.getElementById("final-left");
+  const sideR = document.getElementById("final-right");
+  sideL.classList.remove("winner");
+  sideR.classList.remove("winner");
+
+  const resultEl = document.getElementById("final-result");
+  if (ganadosA > ganadosB) {
+    sideL.classList.add("winner");
+    resultEl.textContent = p.equipo1 + " wins";
+  } else if (ganadosB > ganadosA) {
+    sideR.classList.add("winner");
+    resultEl.textContent = p.equipo2 + " wins";
+  } else {
+    resultEl.textContent = "Draw";
+  }
+
+  const tiesEl = document.getElementById("final-ties");
+  const notas = [];
+  if (empates > 0) notas.push(`${empates} draw${empates>1?"s":""}`);
+  if (sinDatos > 0) notas.push(`${sinDatos} no data`);
+  tiesEl.textContent = notas.length ? notas.join(" · ") : "";
+}
+
+function renderHero(sideId, valId, rankId, val, rank, valSelf, valOther) {
+  const side = document.getElementById(sideId);
+  side.classList.remove("winner", "tied", "no-data");
+  if (val === null) {
+    side.classList.add("no-data");
+    document.getElementById(valId).textContent = "No data";
+    document.getElementById(rankId).textContent = "—";
+    return;
+  }
+  document.getElementById(valId).textContent = val.toFixed(2);
+  document.getElementById(rankId).textContent = "Rank #" + rank;
+  if (valOther === null) {
+    side.classList.add("winner");
+  } else if (valSelf > valOther) {
+    side.classList.add("winner");
+  } else if (valSelf === valOther) {
+    side.classList.add("tied");
+  }
+}
+
+function renderFila(key, label, A, B, fmtType) {
+  const vA = A.valores[key];
+  const vB = B.valores[key];
+  const rA = A.rankings[key];
+  const rB = B.rankings[key];
+
+  // Decidir ganador del VALOR
+  // Reglas:
+  //  - score / money: mayor = mejor
+  //  - pop: mayor = mejor (interpretado como mayor tamaño)
+  // En todos los casos, RANKING: menor número = mejor posición
+  let winnerVal = null;
+  if (vA !== null && vB !== null) {
+    if (vA > vB) winnerVal = "A";
+    else if (vB > vA) winnerVal = "B";
+  } else if (vA !== null && vB === null) {
+    winnerVal = "A";
+  } else if (vB !== null && vA === null) {
+    winnerVal = "B";
+  }
+  let winnerRank = null;
+  if (rA !== null && rB !== null) {
+    if (rA < rB) winnerRank = "A";
+    else if (rB < rA) winnerRank = "B";
+  } else if (rA !== null && rB === null) {
+    winnerRank = "A";
+  } else if (rB !== null && rA === null) {
+    winnerRank = "B";
+  }
+
+  const row = document.createElement("div");
+  row.className = "component-row";
+
+  const leftHTML = buildSide(vA, rA, fmtType, "left",
+    winnerVal === "A", winnerRank === "A");
+  const rightHTML = buildSide(vB, rB, fmtType, "right",
+    winnerVal === "B", winnerRank === "B");
+
+  // Para barras (solo en score)
+  let barHTML = "";
+  if (fmtType === "score" && vA !== null && vB !== null) {
+    const max = Math.max(vA, vB, 100);
+    const pA = (vA / 100) * 100;
+    const pB = (vB / 100) * 100;
+    barHTML = `
+      <div class="comp-bar-wrap">
+        <div class="comp-bar left ${winnerVal==='A'?'winner':''}">
+          <div class="comp-bar-fill" style="width:${pA}%;"></div>
+        </div>
+        <div class="comp-bar right ${winnerVal==='B'?'winner':''}">
+          <div class="comp-bar-fill" style="width:${pB}%;"></div>
+        </div>
+      </div>`;
+  }
+
+  row.innerHTML = leftHTML
+    + `<div class="comp-name">${shortLabel(label)}</div>`
+    + rightHTML + barHTML;
+  return row;
+}
+
+function buildSide(val, rank, fmtType, side, isWinnerVal, isWinnerRank) {
+  let formatted;
+  if (val === null) {
+    formatted = `<span class="comp-na">n/a</span>`;
+  } else if (fmtType === "money") {
+    formatted = fmtMoney(val);
+  } else if (fmtType === "pop") {
+    formatted = fmtPop(val);
+  } else {
+    formatted = val.toFixed(2);
+  }
+  const rankStr = rank === null ? "—" : "#" + rank;
+  const cls = "comp-side " + side
+    + (isWinnerVal ? " winner" : "")
+    + (isWinnerRank ? " winner-rank" : "");
+  const ball = isWinnerVal ? `<span class="comp-ball">⚽</span>` : "";
+  if (side === "left") {
+    return `<div class="${cls}">
+      ${ball}
+      <span class="comp-val">${formatted}</span>
+      <span class="comp-rank">${rankStr}</span>
+    </div>`;
+  } else {
+    return `<div class="${cls}">
+      <span class="comp-rank">${rankStr}</span>
+      <span class="comp-val">${formatted}</span>
+      ${ball}
+    </div>`;
+  }
+}
+
+function shortLabel(label) {
+  // Abbreviate very long labels
+  const map = {
+    "Nutrition and Medical Care": "Nutrition & Med. Care",
+    "Information and Communications": "Information & Comms",
+    "GDP per capita (US$ PPP 2021)": "GDP per capita"
+  };
+  return map[label] || label;
+}
+
+// === INIT ===
+poblarPartidos("todos");
+</script>
+</body>
+</html>
